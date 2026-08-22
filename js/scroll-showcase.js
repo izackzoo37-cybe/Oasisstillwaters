@@ -28,6 +28,14 @@
       "https://wa.me/" + (CFG.business && CFG.business.whatsappIntl) + "?text=" + msg
     );
   }
+  function escapeAttr(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
 
   function buildPanels(track, dots, products) {
     track.innerHTML = products
@@ -46,7 +54,7 @@
           '<button type="button" class="btn btn--outline" data-add-to-cart="' + p.id + '">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
           "Add to Cart</button>" +
-          '<a class="btn btn--outline" target="_blank" rel="noopener" href="' + waLink(p) + '">' +
+          '<a class="btn btn--outline" target="_blank" rel="noopener" href="' + waLink(p) + '" data-oasis="whatsapp-href" data-oasis-message="' + escapeAttr("I'd like to order: " + p.name + ".") + '">' +
           '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.8h.01c6.62 0 12.02-5.4 12.02-12.03C28.05 8.4 22.65 3 16.02 3z"/></svg>' +
           "WhatsApp</a>" +
           "</div></div>" +

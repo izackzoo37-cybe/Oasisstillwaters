@@ -52,7 +52,14 @@
 </header>
 
 <main id="main">
-  <section class="page-hero">
+  <section class="page-hero page-hero--photo">
+    <div class="hero-photo-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="images/locations-hero-mobile.jpg">
+        <img src="images/locations-hero-desktop.jpg" alt="" class="hero-photo-img" style="object-position:center 66%;">
+      </picture>
+      <div class="hero-photo-scrim"></div>
+    </div>
     <div class="container">
       <p class="breadcrumb"><a href="index.html">Home</a> / Locations</p>
       <h1>Locations &amp; Coverage</h1>

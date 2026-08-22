@@ -48,18 +48,28 @@ text readable over the photo.
 To swap the Home hero photo later, just replace those two files (same names)
 in `images/`.
 
-## Photo hero background (Business & Events page)
+## Photo hero backgrounds (Business & Events, Blog, Contact, Locations)
 
-The Business & Events page hero uses a real photo (Oasis bottles stocked on
-a retail shelf) as its background — `images/business-hero-desktop.jpg` and
-`images/business-hero-mobile.jpg`, swapped automatically via `<picture>`,
-with the same navy scrim treatment used elsewhere for text contrast.
+Four page-heroes use a real photo background instead of the plain gradient
+— Business & Events, Blog, Contact & Order, and Locations & Coverage —
+each with its own desktop/mobile image pair swapped via `<picture>` and the
+same navy scrim treatment for text contrast:
 
-This uses a reusable `.page-hero--photo` class (see `css/style.css`), so the
-same treatment can be dropped onto any other page-hero later — just add the
-class and the `hero-photo-bg` / `hero-photo-img` / `hero-photo-scrim`
-markup (copy the block from `business.html`) and point it at a new pair of
-images.
+| Page | Images |
+|---|---|
+| Business & Events | `images/business-hero-desktop.jpg` / `-mobile.jpg` |
+| Blog | `images/blog-hero-desktop.jpg` / `-mobile.jpg` |
+| Contact & Order | `images/contact-hero-desktop.jpg` / `-mobile.jpg` |
+| Locations & Coverage | `images/locations-hero-desktop.jpg` / `-mobile.jpg` |
+
+All four share one reusable `.page-hero--photo` class (see `css/style.css`)
+— to add this treatment to a new page, copy the `hero-photo-bg` /
+`hero-photo-img` / `hero-photo-scrim` markup block from any of these pages
+and point it at a new pair of images. If a photo's important content sits
+higher or lower in the frame than the default crop, adjust that image's
+`object-position` — Contact and Locations both override it inline
+(`style="object-position:center 66%;"`) since their source photos are tall
+product shots where the default crop cut off the bottles.
 
 ## Autoplaying video hero (About page)
 
@@ -114,16 +124,16 @@ blog grows a lot, it may be worth revisiting with a static-site generator.
 
 ## Branch picker (WhatsApp + Call)
 
-Every general "WhatsApp Us" **and** "Call Us / Call Now" entry point on the
-site — the floating WhatsApp button, the mobile call/WhatsApp bar, hero
-buttons, footer icons, and the inline CTAs on each page — asks the visitor
-to choose their nearest branch first, then either opens a WhatsApp chat or
-places a phone call with **that branch's own number**, not one shared line.
-
-This is separate from (and doesn't touch) the small per-product "WhatsApp"
-buttons on product cards and the showcase — those already carry specific
-product context and go straight to a chat with no interruption, since the
-customer has already told you exactly what they want.
+Every "WhatsApp Us" **and** "Call Us / Call Now" entry point on the site —
+the floating WhatsApp button, the mobile call/WhatsApp bar, hero buttons,
+footer icons, the inline CTAs on each page, **and the per-product
+"WhatsApp" quick-order buttons on product cards and the showcase** — asks
+the visitor to choose their nearest branch first, then either opens a
+WhatsApp chat or places a phone call with **that branch's own number**, not
+one shared line. Per-product buttons carry their product name into the
+message via `data-oasis-message`, so picking a branch adds it on top
+rather than losing the product context (e.g. *"Hello Oasis Still Waters
+(Migori Branch)! I'd like to order: 500ml Bottle."*).
 
 **How it works:** `js/branch-picker.js` intercepts clicks on any element
 marked `data-oasis="whatsapp-href"` or `data-oasis="phone-href"` (the same

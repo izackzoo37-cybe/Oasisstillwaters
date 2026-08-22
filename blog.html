@@ -52,7 +52,14 @@
 </header>
 
 <main id="main">
-  <section class="page-hero">
+  <section class="page-hero page-hero--photo">
+    <div class="hero-photo-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="images/blog-hero-mobile.jpg">
+        <img src="images/blog-hero-desktop.jpg" alt="" class="hero-photo-img">
+      </picture>
+      <div class="hero-photo-scrim"></div>
+    </div>
     <div class="container">
       <p class="breadcrumb"><a href="index.html">Home</a> / Blog</p>
       <h1>Blog</h1>

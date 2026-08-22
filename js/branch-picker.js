@@ -1,16 +1,16 @@
 /**
  * OASIS STILL WATERS — BRANCH PICKER (WhatsApp + Call)
  * ---------------------------------------------------------------
- * Every general "WhatsApp Us" AND "Call Us / Call Now" entry point on
- * the site (floating button, mobile call/WhatsApp bar, hero buttons,
- * footer icons, page CTAs — anything tagged data-oasis="whatsapp-href"
- * or data-oasis="phone-href") asks the visitor to pick their nearest
- * branch first, then either opens a WhatsApp chat or places a phone
- * call with THAT branch's own number — not one shared line.
- *
- * This does not touch the per-product "WhatsApp" quick-order buttons
- * on product cards / the showcase — those already carry their own
- * specific product context and go straight to chat, unchanged.
+ * Every "WhatsApp Us" AND "Call Us / Call Now" entry point on the
+ * site (floating button, mobile call/WhatsApp bar, hero buttons,
+ * footer icons, page CTAs, and the per-product "WhatsApp" quick-order
+ * buttons on product cards / the showcase — anything tagged
+ * data-oasis="whatsapp-href" or data-oasis="phone-href") asks the
+ * visitor to pick their nearest branch first, then either opens a
+ * WhatsApp chat or places a phone call with THAT branch's own number
+ * — not one shared line. Per-product buttons carry their product name
+ * into the message via data-oasis-message, so the branch is added on
+ * top of it rather than replacing it.
  *
  * Progressive enhancement: every trigger still has a real href (set by
  * hydrateContacts() in main.js, pointing at the default branch) so it

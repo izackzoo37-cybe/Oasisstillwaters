@@ -102,12 +102,12 @@ window.OASIS = {
   // photo any time (keep the same file name or update the path).
   products: [
     {
-      id: "300ml",
-      name: "300ml Bottle",
-      size: "300ml",
-      blurb: "Compact and convenient — perfect for lunchboxes, meetings and on-the-go sips.",
-      image: "images/products/300ml.svg",
-      category: "Bottled Water",
+      id: "20l-refill",
+      name: "20L Refill",
+      size: "20L Refill",
+      blurb: "Bring your own 20L container back for an affordable top-up refill.",
+      image: "images/products/20L_refill.png",
+      category: "Jerricans",
     },
     {
       id: "500ml",
@@ -158,19 +158,19 @@ window.OASIS = {
       category: "Jerricans",
     },
     {
-      id: "20l-refill",
-      name: "20L Refill",
-      size: "20L Refill",
-      blurb: "Bring your own 20L container back for an affordable top-up refill.",
-      image: "images/products/20L_refill.png",
-      category: "Jerricans",
-    },
-    {
       id: "500ml custom brand",
       name: "500ml Custom Brand",
       size: "500ml",
-      blurb: "A custom brand option for the 500ml bottle.Describe your own label and make it uniquely yours.",
+      blurb: "A custom-branded version of our popular 500ml bottle.Design your own label and make it uniquely yours — perfect for events, promotions and corporate gifts.",
       image: "images/products/500ml_custom.png",
+      category: "Bottled Water",
+    },
+    {
+      id: "300ml",
+      name: "300ml Bottle",
+      size: "300ml",
+      blurb: "Compact and convenient — perfect for lunchboxes, meetings and on-the-go sips.",
+      image: "images/products/300ml.svg",
       category: "Bottled Water",
     },
     {
