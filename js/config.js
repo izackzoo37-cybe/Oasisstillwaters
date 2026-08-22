@@ -158,20 +158,20 @@ window.OASIS = {
       category: "Jerricans",
     },
     {
-      id: "500ml custom brand",
-      name: "500ml Custom Brand",
-      size: "500ml",
-      blurb: "A custom brand option for the 500ml bottle.Describe your own label and make it uniquely yours.",
-      image: "images/products/500ml_custom.png",
-      category: "Bottled Water",
-    },
-    {
       id: "20l-refill",
       name: "20L Refill",
       size: "20L Refill",
       blurb: "Bring your own 20L container back for an affordable top-up refill.",
       image: "images/products/20L_refill.png",
       category: "Jerricans",
+    },
+    {
+      id: "500ml custom brand",
+      name: "500ml Custom Brand",
+      size: "500ml",
+      blurb: "A custom brand option for the 500ml bottle.Describe your own label and make it uniquely yours.",
+      image: "images/products/500ml_custom.png",
+      category: "Bottled Water",
     },
     {
       id: "pump",
