@@ -1,0 +1,19 @@
+# Deployment config for Netlify (also works as reference for Vercel/Cloudflare Pages).
+# HTTPS is provided automatically by these platforms — no extra setup needed.
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[redirects]]
+  from = "http://oasisstillwaters.co.ke/*"
+  to = "https://oasisstillwaters.co.ke/:splat"
+  status = 301
+  force = true

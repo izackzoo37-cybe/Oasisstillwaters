@@ -1,0 +1,31 @@
+<svg viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="20L 20 LITRE">
+  <defs>
+    <linearGradient id="jbody-20L-large" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="60%" stop-color="#CFE3FF"/>
+      <stop offset="100%" stop-color="#9FC0F0"/>
+    </linearGradient>
+    <linearGradient id="jwater-20L-large" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A56B8"/>
+      <stop offset="100%" stop-color="#0B1E4B"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="170.0" cy="374" rx="124.0" ry="10" fill="#0B1E4B" opacity="0.12"/>
+  <!-- handle -->
+  <rect x="132.0" y="48" width="76" height="36" rx="18" fill="none" stroke="#153777" stroke-width="10"/>
+  <!-- cap -->
+  <rect x="209.6" y="82" width="30" height="24" rx="5" fill="#D4A947" stroke="#0B1E4B" stroke-width="2"/>
+  <!-- body -->
+  <rect x="60.0" y="100" width="220" height="260" rx="20" fill="url(#jbody-20L-large)" stroke="#153777" stroke-width="2.5"/>
+  <!-- water fill -->
+  <rect x="66.0" y="183.2" width="208" height="161.2" rx="12" fill="url(#jwater-20L-large)" opacity="0.85"/>
+  <!-- label -->
+  <rect x="66.0" y="193.6" width="208" height="78.0" fill="#FFFFFF" opacity="0.95" rx="4"/>
+  <rect x="66.0" y="193.6" width="208" height="4" fill="#D4A947"/>
+  <rect x="66.0" y="267.6" width="208" height="4" fill="#D4A947"/>
+  <text x="170.0" y="224.8" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="34" fill="#0B1E4B">20L</text>
+  <text x="170.0" y="256.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" font-size="13" letter-spacing="2" fill="#153777">20 LITRE</text>
+  <!-- grip lines -->
+  <rect x="86.4" y="287.2" width="167.2" height="6" rx="3" fill="#153777" opacity="0.25"/>
+  <rect x="86.4" y="308.0" width="167.2" height="6" rx="3" fill="#153777" opacity="0.25"/>
+</svg>

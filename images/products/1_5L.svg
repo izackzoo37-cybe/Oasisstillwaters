@@ -1,0 +1,44 @@
+<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1.5L 1.5 LITRE">
+  <defs>
+    <linearGradient id="bodyGrad-1.5L" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="55%" stop-color="#CFE3FF"/>
+      <stop offset="100%" stop-color="#AFC9F2"/>
+    </linearGradient>
+    <linearGradient id="waterGrad-1.5L" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A56B8"/>
+      <stop offset="100%" stop-color="#0B1E4B"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="150.0" cy="374" rx="72.5" ry="10" fill="#0B1E4B" opacity="0.12"/>
+  <!-- neck -->
+  <rect x="134.0" y="60" width="32" height="40" rx="6" fill="url(#bodyGrad-1.5L)" stroke="#153777" stroke-width="2"/>
+  <!-- cap -->
+  <rect x="130.0" y="34" width="40" height="30" rx="6" fill="#D4A947" stroke="#0B1E4B" stroke-width="2"/>
+  <!-- body -->
+  <path d="M 87.5 118
+           Q 87.5 100 105.5 100
+           L 194.5 100
+           Q 212.5 100 212.5 118
+           L 212.5 342
+           Q 212.5 360 194.5 360
+           L 105.5 360
+           Q 87.5 360 87.5 342
+           Z" fill="url(#bodyGrad-1.5L)" stroke="#153777" stroke-width="2.5"/>
+  <!-- water fill -->
+  <path d="M 91.5 191.0
+           L 208.5 191.0
+           L 208.5 344
+           Q 208.5 356 196.5 356
+           L 103.5 356
+           Q 91.5 356 91.5 344
+           Z" fill="url(#waterGrad-1.5L)" opacity="0.85"/>
+  <!-- label band -->
+  <rect x="85.5" y="198.8" width="129" height="88.4" fill="#FFFFFF" opacity="0.95"/>
+  <rect x="85.5" y="198.8" width="129" height="4" fill="#D4A947"/>
+  <rect x="85.5" y="283.2" width="129" height="4" fill="#D4A947"/>
+  <text x="150.0" y="235.20000000000002" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="30" fill="#0B1E4B">1.5L</text>
+  <text x="150.0" y="263.8" text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" font-size="13" letter-spacing="2" fill="#153777">1.5 LITRE</text>
+  <!-- shine -->
+  <rect x="97.5" y="110" width="10" height="220" rx="5" fill="#FFFFFF" opacity="0.35"/>
+</svg>

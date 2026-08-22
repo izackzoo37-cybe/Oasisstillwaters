@@ -1,0 +1,44 @@
+<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="500ml 500ml">
+  <defs>
+    <linearGradient id="bodyGrad-500ml" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="55%" stop-color="#CFE3FF"/>
+      <stop offset="100%" stop-color="#AFC9F2"/>
+    </linearGradient>
+    <linearGradient id="waterGrad-500ml" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A56B8"/>
+      <stop offset="100%" stop-color="#0B1E4B"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="150.0" cy="294" rx="57.5" ry="10" fill="#0B1E4B" opacity="0.12"/>
+  <!-- neck -->
+  <rect x="134.0" y="60" width="32" height="40" rx="6" fill="url(#bodyGrad-500ml)" stroke="#153777" stroke-width="2"/>
+  <!-- cap -->
+  <rect x="130.0" y="34" width="40" height="30" rx="6" fill="#D4A947" stroke="#0B1E4B" stroke-width="2"/>
+  <!-- body -->
+  <path d="M 102.5 118
+           Q 102.5 100 120.5 100
+           L 179.5 100
+           Q 197.5 100 197.5 118
+           L 197.5 262
+           Q 197.5 280 179.5 280
+           L 120.5 280
+           Q 102.5 280 102.5 262
+           Z" fill="url(#bodyGrad-500ml)" stroke="#153777" stroke-width="2.5"/>
+  <!-- water fill -->
+  <path d="M 106.5 163.0
+           L 193.5 163.0
+           L 193.5 264
+           Q 193.5 276 181.5 276
+           L 118.5 276
+           Q 106.5 276 106.5 264
+           Z" fill="url(#waterGrad-500ml)" opacity="0.85"/>
+  <!-- label band -->
+  <rect x="100.5" y="168.4" width="99" height="61.2" fill="#FFFFFF" opacity="0.95"/>
+  <rect x="100.5" y="168.4" width="99" height="4" fill="#D4A947"/>
+  <rect x="100.5" y="225.6" width="99" height="4" fill="#D4A947"/>
+  <text x="150.0" y="193.60000000000002" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="30" fill="#0B1E4B">500ml</text>
+  <text x="150.0" y="213.4" text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" font-size="13" letter-spacing="2" fill="#153777">500ml</text>
+  <!-- shine -->
+  <rect x="112.5" y="110" width="10" height="140" rx="5" fill="#FFFFFF" opacity="0.35"/>
+</svg>
