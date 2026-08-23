@@ -102,10 +102,10 @@ window.OASIS = {
   // photo any time (keep the same file name or update the path).
   products: [
     {
-      id: "20l-refill",
-      name: "20L Refill",
-      size: "20L Refill",
-      blurb: "Bring your own 20L container back for an affordable top-up refill.",
+      id: "Refills",
+      name: "Refills",
+      size: "Refills",
+      blurb: "Affordable Water Refills – Bring Any Container Size. Bring your 20L, 10L or 5L water containers and enjoy clean, safe and affordable Oasis water refills. Even better — we deliver FREE within Kadongo and surrounding areas.",
       image: "images/products/20L_refill.png",
       category: "Jerricans",
     },
