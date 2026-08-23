@@ -97,25 +97,25 @@ window.OASIS = {
     "Surrounding Homa Bay County",
   ],
 
-  // Products — image points to a placeholder illustration in
-  // /images/products/. Swap the "image" path for a real product
-  // photo any time (keep the same file name or update the path).
+  // Products — organised into 5 categories as requested:
+  //   1. Packaged (Bales) Drinking Water  (300ml – 1.5L)
+  //   2. PET Bottle Drinking Water         (3L – 20L)
+  //   3. Refills                           (3L – 20L)
+  //   4. Water Dispenser/Pumps
+  //   5. Bulk Raw Water
+  // image points to a placeholder illustration in /images/products/.
+  // Swap the "image" path for a real product photo any time (keep the
+  // same file name or update the path).
   products: [
-    {
-      id: "Refills",
-      name: "Refills",
-      size: "Refills",
-      blurb: "Affordable Water Refills – Bring Any Container Size. Bring your 20L, 10L or 5L water containers and enjoy clean, safe and affordable Oasis water refills. Even better — we deliver FREE within Kadongo and surrounding areas.",
-      image: "images/products/20L_refill.png",
-      category: "Jerricans",
-    },
+    // ---- 1. Packaged (Bales) Drinking Water (300ml – 1.5L) ----
+    
     {
       id: "500ml",
       name: "500ml Bottle",
       size: "500ml",
       blurb: "Our best-seller. Easy to carry, ideal for school, gym and daily errands.",
       image: "images/products/500ml.png",
-      category: "Bottled Water",
+      category: "Packaged (Bales) Drinking Water",
     },
     {
       id: "1l",
@@ -123,7 +123,7 @@ window.OASIS = {
       size: "1L",
       blurb: "A family-friendly size for the office desk, car or dinner table.",
       image: "images/products/1L.png",
-      category: "Bottled Water",
+      category: "Packaged (Bales) Drinking Water",
     },
     {
       id: "1.5l",
@@ -131,39 +131,61 @@ window.OASIS = {
       size: "1.5L",
       blurb: "More water, fewer refills — great value for home and small gatherings.",
       image: "images/products/1_5L.png",
-      category: "Bottled Water",
+      category: "Packaged (Bales) Drinking Water",
     },
     {
+      id: "500ml custom-brand",
+      name: "500ml Custom Brand Bottle",
+      size: "500ml",
+      blurb: "Our custom brand 500ml bottle — perfect for everyday use.",
+      image: "images/products/500ml_custom.png",
+      category: "Packaged (Bales) Drinking Water",
+    },
+
+    // ---- 2. PET Bottle Drinking Water (3L – 20L) ----
+    
+    {
       id: "5l",
-      name: "5 Litre Jerrican",
+      name: "5 Litre PET Bottle",
       size: "5L",
       blurb: "A practical mid-size option for small households and offices.",
       image: "images/products/5L.png",
-      category: "Jerricans",
+      category: "PET Bottle Drinking Water",
     },
     {
       id: "10l",
-      name: "10 Litre Jerrican",
+      name: "10 Litre PET Bottle",
       size: "10L",
       blurb: "Stock up with less trips — a favourite for busy homes.",
       image: "images/products/10L.png",
-      category: "Jerricans",
+      category: "PET Bottle Drinking Water",
     },
     {
       id: "20l",
-      name: "20 Litre Jerrican",
+      name: "20 Litre PET Bottle",
       size: "20L",
       blurb: "Our standard bulk container — reliable supply for homes and businesses.",
       image: "images/products/20L.png",
-      category: "Jerricans",
+      category: "PET Bottle Drinking Water",
+    },
+    
+
+    // ---- 3. Refills (3L – 20L) ----
+    {
+      id: "Refills",
+      name: "Refill",
+      size: "Refills",
+      blurb: "Bring back your 20L container for an affordable top-up refill.",
+      image: "images/products/20L_refill.png",
+      category: "Refills",
     },
     {
-      id: "500ml custom brand",
-      name: "500ml Custom Brand",
-      size: "500ml",
-      blurb: "A custom-branded version of our popular 500ml bottle.Design your own label and make it uniquely yours — perfect for events, promotions and corporate gifts.",
-      image: "images/products/500ml_custom.png",
-      category: "Bottled Water",
+      id: "3l",
+      name: "3 Litre PET Bottle",
+      size: "3L",
+      blurb: "A convenient mid-size PET bottle — great for small families, offices or quick top-ups.",
+      image: "images/products/3L.svg",
+      category: "PET Bottle Drinking Water",
     },
     {
       id: "300ml",
@@ -171,15 +193,27 @@ window.OASIS = {
       size: "300ml",
       blurb: "Compact and convenient — perfect for lunchboxes, meetings and on-the-go sips.",
       image: "images/products/300ml.svg",
-      category: "Bottled Water",
+      category: "Packaged (Bales) Drinking Water",
     },
+
+    // ---- 4. Water Dispenser/Pumps ----
     {
       id: "pump",
       name: "Water Dispenser Pump",
       size: "1 Unit",
-      blurb: "Manual and electric pumps to make dispensing from your jerrican effortless.",
+      blurb: "Manual and electric pumps to make dispensing from your bottle effortless.",
       image: "images/products/pump.svg",
-      category: "Accessories",
+      category: "Water Dispenser/Pumps",
+    },
+
+    // ---- 5. Bulk Raw Water ----
+    {
+      id: "bulk-raw-water",
+      name: "Bulk Raw Water",
+      size: "Bulk / Tanker",
+      blurb: "Untreated raw water delivered in bulk — suited to construction, irrigation, cleaning and other non-drinking uses. Not purified for drinking.",
+      image: "images/products/bulk-raw-water.svg",
+      category: "Bulk Raw Water",
     },
   ],
 

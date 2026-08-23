@@ -338,11 +338,33 @@ brand-styled illustrations** (SVG) generated to match your navy/gold colour
 scheme — not generic stock photos. They live in `images/products/`.
 
 **To use real product photos:** take clear photos of each product (300ml,
-500ml, 1L, 1.5L, 5L, 10L, 20L, 20L refill, water pump), save them into
-`images/products/` (JPG or PNG, ideally square-ish, under 300KB each for
-speed), then update the `image` path for that product in `js/config.js`.
-Nothing else needs to change — the product cards will pick up the new photos
-automatically.
+500ml, 1L, 1.5L, 3L, 5L, 10L, 20L, the four refill sizes, the dispenser
+pump, and bulk raw water), save them into `images/products/` (JPG or PNG,
+ideally square-ish, under 300KB each for speed), then update the `image`
+path for that product in `js/config.js`. Nothing else needs to change — the
+product cards will pick up the new photos automatically.
+
+## Product catalogue (5 categories, 14 products)
+
+All products live in one place — `js/config.js` → `products` — organised
+into 5 categories, in this order:
+
+1. **Packaged (Bales) Drinking Water** — 300ml, 500ml, 1L, 1.5L
+2. **PET Bottle Drinking Water** — 3L, 5L, 10L, 20L
+3. **Refills** — 3L, 5L, 10L, 20L
+4. **Water Dispenser/Pumps** — 1 product
+5. **Bulk Raw Water** — untreated water sold in bulk/by the tanker for
+   non-drinking uses (construction, irrigation, cleaning); its blurb says
+   so explicitly so it's never confused with the purified drinking-water
+   range
+
+Every product list on the site — the homepage grid, the Products page
+scroll showcase, the Contact form's product dropdown, and the cart —
+reads from this single array in the order it's written, category by
+category. To add, remove, reorder, or re-categorise a product, edit it
+here; nothing else needs to change. Each product needs a unique `id`
+(used by the cart and the "Order Now" link), a `category` (shown as the
+tag on its card), and an `image` pointing into `images/products/`.
 
 ## Adding Google Maps
 

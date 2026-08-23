@@ -1,0 +1,25 @@
+<svg viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3L REFILL">
+  <defs>
+    <linearGradient id="jbody-3L-REFILL-xsmall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="60%" stop-color="#CFE3FF"/>
+      <stop offset="100%" stop-color="#9FC0F0"/>
+    </linearGradient>
+    <linearGradient id="jwater-3L-REFILL-xsmall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A56B8"/>
+      <stop offset="100%" stop-color="#0B1E4B"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="170.0" cy="304" rx="89.0" ry="10" fill="#0B1E4B" opacity="0.12"/>
+  <rect x="132.0" y="48" width="76" height="36" rx="18" fill="none" stroke="#153777" stroke-width="10"/>
+  <rect x="197.0" y="82" width="30" height="24" rx="5" fill="#D4A947" stroke="#0B1E4B" stroke-width="2"/>
+  <rect x="95.0" y="100" width="150" height="190" rx="20" fill="url(#jbody-3L-REFILL-xsmall)" stroke="#153777" stroke-width="2.5"/>
+  <rect x="101.0" y="160.8" width="138" height="117.8" rx="12" fill="url(#jwater-3L-REFILL-xsmall)" opacity="0.85"/>
+  <rect x="101.0" y="168.39999999999998" width="138" height="57.0" fill="#FFFFFF" opacity="0.95" rx="4"/>
+  <rect x="101.0" y="168.39999999999998" width="138" height="4" fill="#D4A947"/>
+  <rect x="101.0" y="221.4" width="138" height="4" fill="#D4A947"/>
+  <text x="170.0" y="191.2" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="34" fill="#0B1E4B">3L</text>
+  <text x="170.0" y="214.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" font-size="13" letter-spacing="2" fill="#153777">REFILL</text>
+  <rect x="113.0" y="236.79999999999998" width="114.0" height="6" rx="3" fill="#153777" opacity="0.25"/>
+  <rect x="113.0" y="252.0" width="114.0" height="6" rx="3" fill="#153777" opacity="0.25"/>
+</svg>
