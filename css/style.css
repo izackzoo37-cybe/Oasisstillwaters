@@ -869,6 +869,13 @@ html.cart-open{ overflow: hidden; }
 /* ==========================================================================
    BLOG PAGE
    ========================================================================== */
+.blog-post{ display: block; }
+.blog-post + .blog-post{
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--ice-200);
+}
+
 .blog-meta{
   display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
   color: var(--ink-500); font-size: 0.9rem; margin-bottom: 24px;

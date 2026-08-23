@@ -99,9 +99,20 @@ audio is stripped anyway, since the video is always muted.
 
 ## Blog page + photo carousel
 
-A new **Blog** page (`blog.html`) covers news and community events, starting
-with a full write-up of Oasis's partnership at the Rusinga Cycling
-Competition on Rusinga Island, including a swipeable photo carousel.
+A new **Blog** page (`blog.html`) covers news and community events. It
+currently holds two posts, newest/most-relevant first: a short **"Our
+Story"** company update, followed by a full write-up of Oasis's partnership
+at the Rusinga Cycling Competition on Rusinga Island, including a swipeable
+photo carousel.
+
+**Post structure:** each post is wrapped in `<article class="blog-post">`.
+Stacking another `.blog-post` article directly after one automatically adds
+a divider and spacing between them (see `.blog-post + .blog-post` in
+`css/style.css`) — so adding a new post is just a matter of copying one of
+the existing `<article class="blog-post">…</article>` blocks, placing it
+where you want it in the order (top = first/most prominent), and swapping
+in the eyebrow, heading, meta line and paragraphs. A photo carousel and
+highlights grid are optional per-post — "Our Story" doesn't use either.
 
 **The carousel** (`js/carousel.js`) is a small, reusable, dependency-free
 component — works with arrow buttons, dot navigation, left/right arrow
@@ -115,12 +126,11 @@ copy the `.carousel` block from `blog.html`, using one `.carousel-slide`
 per image inside `.carousel-track`. Dots and the counter are generated
 automatically from however many slides are present.
 
-**Adding a new blog post:** there's no CMS (this is a static site), so a
-new post means duplicating `blog.html` under a new filename, updating its
-`<title>`/meta tags and content, then adding a link to it in the nav and
-footer of all pages (the same pattern used to add the Blog link itself).
-For a very small number of posts this is the simplest approach; if the
-blog grows a lot, it may be worth revisiting with a static-site generator.
+**If the blog grows a lot:** stacking many long posts on one HTML page
+will eventually get unwieldy. At that point it's worth splitting posts into
+separate pages (duplicating `blog.html` per post, the way other pages on
+this site work) or moving to a static-site generator — but for a handful of
+posts, one page is the simplest approach and needs no extra tooling.
 
 ## Branch picker (WhatsApp + Call)
 
