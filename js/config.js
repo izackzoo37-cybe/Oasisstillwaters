@@ -22,7 +22,7 @@ window.OASIS = {
   social: {
     facebook: "https://www.facebook.com/OASISSTILLWATERS",
     tiktok: "https://www.tiktok.com/@oasisstillwaters",
-    // Add more if needed, e.g. instagram: "https://instagram.com/yourhandle"
+    instagram: "https://www.instagram.com/oasisstillwaters",
   },
 
   // Pre-filled WhatsApp message shown when a visitor taps a WhatsApp button
@@ -133,14 +133,6 @@ window.OASIS = {
       image: "images/products/1_5L.png",
       category: "Packaged (Bales) Drinking Water",
     },
-    {
-      id: "500ml custom-brand",
-      name: "500ml Custom Brand Bottle",
-      size: "500ml",
-      blurb: "Our custom brand 500ml bottle — perfect for everyday use.",
-      image: "images/products/500ml_custom.png",
-      category: "Packaged (Bales) Drinking Water",
-    },
 
     // ---- 2. PET Bottle Drinking Water (3L – 20L) ----
     
@@ -167,25 +159,24 @@ window.OASIS = {
       blurb: "Our standard bulk container — reliable supply for homes and businesses.",
       image: "images/products/20L.png",
       category: "PET Bottle Drinking Water",
+    },{
+      id: "500ml custom brand",
+      name: "500ml Custom Brand Bottle",
+      size: "500ml",
+      blurb: "A convenient mid-size bottle — great for small families, offices or quick top-ups.",
+      image: "images/products/500ml_custom.png",
+      category: "PET Bottle Drinking Water",
     },
-    
 
     // ---- 3. Refills (3L – 20L) ----
+    
     {
       id: "Refills",
-      name: "Refill",
+      name: "Refills",
       size: "Refills",
-      blurb: "Bring back your 20L container for an affordable top-up refill.",
+      blurb: "Bring back your container for an affordable top-up refill.",
       image: "images/products/20L_refill.png",
       category: "Refills",
-    },
-    {
-      id: "3l",
-      name: "3 Litre PET Bottle",
-      size: "3L",
-      blurb: "A convenient mid-size PET bottle — great for small families, offices or quick top-ups.",
-      image: "images/products/3L.svg",
-      category: "PET Bottle Drinking Water",
     },
     {
       id: "300ml",
@@ -204,6 +195,14 @@ window.OASIS = {
       blurb: "Manual and electric pumps to make dispensing from your bottle effortless.",
       image: "images/products/pump.svg",
       category: "Water Dispenser/Pumps",
+    },
+    {
+      id: "3l",
+      name: "3 Litre PET Bottle",
+      size: "3L",
+      blurb: "A convenient mid-size PET bottle — great for small families, offices or quick top-ups.",
+      image: "images/products/3L.svg",
+      category: "PET Bottle Drinking Water",
     },
 
     // ---- 5. Bulk Raw Water ----

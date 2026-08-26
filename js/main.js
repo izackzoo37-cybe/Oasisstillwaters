@@ -54,6 +54,9 @@
       document.querySelectorAll('[data-oasis="tiktok-href"]').forEach(function (el) {
         el.setAttribute("href", CFG.social.tiktok);
       });
+      document.querySelectorAll('[data-oasis="instagram-href"]').forEach(function (el) {
+        el.setAttribute("href", CFG.social.instagram);
+      });
     }
     document.querySelectorAll('[data-oasis="year"]').forEach(function (el) {
       el.textContent = new Date().getFullYear();
