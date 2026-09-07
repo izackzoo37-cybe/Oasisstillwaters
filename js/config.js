@@ -108,7 +108,14 @@ window.OASIS = {
   // same file name or update the path).
   products: [
     // ---- 1. Packaged (Bales) Drinking Water (300ml – 1.5L) ----
-    
+    {
+      id: "300ml",
+      name: "300ml Bottle",
+      size: "300ml",
+      blurb: "Compact and convenient — perfect for lunchboxes, meetings and on-the-go sips.",
+      image: "images/products/300ml.svg",
+      category: "Packaged (Bales) Drinking Water",
+    },
     {
       id: "500ml",
       name: "500ml Bottle",
@@ -133,9 +140,24 @@ window.OASIS = {
       image: "images/products/1_5L.png",
       category: "Packaged (Bales) Drinking Water",
     },
+    {
+      id: "Custom Bottle",
+      name: "Custom Brand Bottle",
+      size: "Custom Size",
+      blurb: "Personalise your water bottle with your brand or design.",
+      image: "images/products/500ml_custom.png",
+      category: "Packaged (Bales) Drinking Water",
+    },
 
     // ---- 2. PET Bottle Drinking Water (3L – 20L) ----
-    
+    {
+      id: "3l",
+      name: "3 Litre PET Bottle",
+      size: "3L",
+      blurb: "A convenient mid-size PET bottle — great for small families, offices or quick top-ups.",
+      image: "images/products/3L.svg",
+      category: "PET Bottle Drinking Water",
+    },
     {
       id: "5l",
       name: "5 Litre PET Bottle",
@@ -159,32 +181,17 @@ window.OASIS = {
       blurb: "Our standard bulk container — reliable supply for homes and businesses.",
       image: "images/products/20L.png",
       category: "PET Bottle Drinking Water",
-    },{
-      id: "500ml custom brand",
-      name: "500ml Custom Brand Bottle",
-      size: "500ml",
-      blurb: "A convenient mid-size bottle — great for small families, offices or quick top-ups.",
-      image: "images/products/500ml_custom.png",
-      category: "PET Bottle Drinking Water",
     },
 
     // ---- 3. Refills (3L – 20L) ----
     
     {
       id: "Refills",
-      name: "Refills",
-      size: "Refills",
-      blurb: "Bring back your container for an affordable top-up refill.",
+      name: "Refill",
+      size: "Refill",
+      blurb: "Bring back your container of any size for an affordable top-up refill.",
       image: "images/products/20L_refill.png",
       category: "Refills",
-    },
-    {
-      id: "300ml",
-      name: "300ml Bottle",
-      size: "300ml",
-      blurb: "Compact and convenient — perfect for lunchboxes, meetings and on-the-go sips.",
-      image: "images/products/300ml.svg",
-      category: "Packaged (Bales) Drinking Water",
     },
 
     // ---- 4. Water Dispenser/Pumps ----
@@ -195,14 +202,6 @@ window.OASIS = {
       blurb: "Manual and electric pumps to make dispensing from your bottle effortless.",
       image: "images/products/pump.svg",
       category: "Water Dispenser/Pumps",
-    },
-    {
-      id: "3l",
-      name: "3 Litre PET Bottle",
-      size: "3L",
-      blurb: "A convenient mid-size PET bottle — great for small families, offices or quick top-ups.",
-      image: "images/products/3L.svg",
-      category: "PET Bottle Drinking Water",
     },
 
     // ---- 5. Bulk Raw Water ----

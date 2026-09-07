@@ -138,36 +138,120 @@
   /* ---------------------------------------------------------
      5. Render product cards (used on home + products page)
      --------------------------------------------------------- */
+  function productCardMarkup(p) {
+    var msg = "Hello Oasis Still Waters, I'd like to order: " + p.name + ".";
+    var pickerMsg = "I'd like to order: " + p.name + ".";
+    return (
+      '<article class="product-card reveal">' +
+      '<div class="thumb"><img src="' + p.image + '" alt="' + p.name + ' — Oasis Still Waters" loading="lazy" width="300" height="380"></div>' +
+      '<div class="body">' +
+      '<span class="tag">' + p.category + "</span>" +
+      "<h3>" + p.name + "</h3>" +
+      "<p>" + p.blurb + "</p>" +
+      '<div class="card-actions">' +
+      '<a class="btn btn--navy btn--sm" href="contact.html?product=' + encodeURIComponent(p.name) + '">Order Now</a>' +
+      '<button type="button" class="btn btn--outline-navy btn--sm" data-add-to-cart="' + p.id + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
+      "Add to Cart</button>" +
+      '<a class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener" href="' + waLink(msg) + '" data-oasis="whatsapp-href" data-oasis-message="' + escapeAttr(pickerMsg) + '">' +
+      '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.8h.01c6.62 0 12.02-5.4 12.02-12.03C28.05 8.4 22.65 3 16.02 3z"/></svg>' +
+      "WhatsApp</a>" +
+      "</div></div></article>"
+    );
+  }
+
   function renderProducts(targetSelector, opts) {
     var target = document.querySelector(targetSelector);
     if (!target || !CFG.products) return;
     opts = opts || {};
     var list = opts.limit ? CFG.products.slice(0, opts.limit) : CFG.products;
+    target.innerHTML = list.map(productCardMarkup).join("");
+    initReveal();
+  }
 
-    target.innerHTML = list
-      .map(function (p) {
-        var msg = "Hello Oasis Still Waters, I'd like to order: " + p.name + ".";
-        var pickerMsg = "I'd like to order: " + p.name + ".";
+  /* ---------------------------------------------------------
+     5b. Render the full product catalogue (Products page),
+     grouped into sections by category, in config order.
+     --------------------------------------------------------- */
+  function coverflowSlideMarkup(p, isSingle) {
+    var pickerMsg = "I'd like to order: " + p.name + ".";
+    return (
+      '<div class="coverflow-slide' + (isSingle ? " is-active" : "") + '" ' +
+      'data-id="' + p.id + '" ' +
+      'data-name="' + escapeAttr(p.name) + '" ' +
+      'data-blurb="' + escapeAttr(p.blurb) + '" ' +
+      'data-category="' + escapeAttr(p.category) + '" ' +
+      'data-picker-msg="' + escapeAttr(pickerMsg) + '">' +
+      '<img src="' + p.image + '" alt="' + escapeAttr(p.name) + ' — Oasis Still Waters" loading="lazy">' +
+      "</div>"
+    );
+  }
+
+  var chevronLeft =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>';
+  var chevronRight =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>';
+
+  function renderCatalogue(targetSelector) {
+    var target = document.querySelector(targetSelector);
+    if (!target || !CFG.products || !CFG.products.length) return;
+
+    var groups = [];
+    CFG.products.forEach(function (p) {
+      var last = groups[groups.length - 1];
+      if (!last || last.category !== p.category) {
+        groups.push({ category: p.category, items: [p] });
+      } else {
+        last.items.push(p);
+      }
+    });
+
+    target.innerHTML = groups
+      .map(function (g) {
+        var single = g.items.length <= 1;
+        var nav = single
+          ? ""
+          : '<div class="coverflow-nav">' +
+            '<button type="button" class="coverflow-arrow coverflow-arrow--prev" aria-label="Previous product">' + chevronLeft + "</button>" +
+            '<div class="coverflow-dots"></div>' +
+            '<button type="button" class="coverflow-arrow coverflow-arrow--next" aria-label="Next product">' + chevronRight + "</button>" +
+            "</div>";
         return (
-          '<article class="product-card reveal">' +
-          '<div class="thumb"><img src="' + p.image + '" alt="' + p.name + ' — Oasis Still Waters" loading="lazy" width="300" height="380"></div>' +
-          '<div class="body">' +
-          '<span class="tag">' + p.category + "</span>" +
-          "<h3>" + p.name + "</h3>" +
-          "<p>" + p.blurb + "</p>" +
-          '<div class="card-actions">' +
-          '<a class="btn btn--navy btn--sm" href="contact.html?product=' + encodeURIComponent(p.name) + '">Order Now</a>' +
-          '<button type="button" class="btn btn--outline-navy btn--sm" data-add-to-cart="' + p.id + '">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
-          "Add to Cart</button>" +
-          '<a class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener" href="' + waLink(msg) + '" data-oasis="whatsapp-href" data-oasis-message="' + escapeAttr(pickerMsg) + '">' +
-          '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.8h.01c6.62 0 12.02-5.4 12.02-12.03C28.05 8.4 22.65 3 16.02 3z"/></svg>' +
-          "WhatsApp</a>" +
-          "</div></div></article>"
+          '<div class="catalogue-group reveal">' +
+          '<h3 class="catalogue-group-title">' + g.category + "</h3>" +
+          '<div class="coverflow-wrap">' +
+          '<div class="coverflow" data-coverflow>' +
+          '<div class="coverflow-track">' +
+          g.items.map(function (p) { return coverflowSlideMarkup(p, single); }).join("") +
+          "</div></div>" +
+          nav +
+          '<div class="coverflow-info">' +
+          (single ? productInfoHTML(g.items[0]) : "") +
+          "</div></div></div>"
         );
       })
       .join("");
     initReveal();
+    document.dispatchEvent(new CustomEvent("oasis:catalogue-rendered"));
+  }
+
+  function productInfoHTML(p) {
+    var pickerMsg = "I'd like to order: " + p.name + ".";
+    var msg = "Hello Oasis Still Waters, I'd like to order: " + p.name + ".";
+    return (
+      '<span class="tag">' + p.category + "</span>" +
+      "<h3>" + p.name + "</h3>" +
+      "<p>" + p.blurb + "</p>" +
+      '<div class="card-actions">' +
+      '<a class="btn btn--navy btn--sm" href="contact.html?product=' + encodeURIComponent(p.name) + '">Order Now</a>' +
+      '<button type="button" class="btn btn--outline-navy btn--sm" data-add-to-cart="' + p.id + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
+      "Add to Cart</button>" +
+      '<a class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener" href="' + waLink(msg) + '" data-oasis="whatsapp-href" data-oasis-message="' + escapeAttr(pickerMsg) + '">' +
+      '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.8h.01c6.62 0 12.02-5.4 12.02-12.03C28.05 8.4 22.65 3 16.02 3z"/></svg>' +
+      "WhatsApp</a>" +
+      "</div>"
+    );
   }
 
   /* ---------------------------------------------------------
@@ -325,6 +409,7 @@
     initNav();
     renderProducts('[data-render="products-home"]', { limit: 8 });
     renderProducts('[data-render="products-all"]');
+    renderCatalogue('[data-render="catalogue"]');
     hydrateProductSelect();
     hydrateBranchSelect();
     renderBranches('[data-render="branches"]');

@@ -7,7 +7,7 @@ A fast, mobile-first static website for Oasis Still Waters Ltd. Plain HTML, CSS 
 ```
 oasis-website/
 ├── index.html            Home
-├── products.html          Products (scroll-linked showcase)
+├── products.html          Products (full catalogue, grouped by category)
 ├── about.html              About Us (vision, mission, values, video hero)
 ├── business.html           Business & Events (photo hero)
 ├── blog.html                Blog (Rusinga Cycling Competition + carousel)
@@ -137,7 +137,7 @@ posts, one page is the simplest approach and needs no extra tooling.
 Every "WhatsApp Us" **and** "Call Us / Call Now" entry point on the site —
 the floating WhatsApp button, the mobile call/WhatsApp bar, hero buttons,
 footer icons, the inline CTAs on each page, **and the per-product
-"WhatsApp" quick-order buttons on product cards and the showcase** — asks
+"WhatsApp" quick-order buttons on product cards throughout the catalogue** — asks
 the visitor to choose their nearest branch first, then either opens a
 WhatsApp chat or places a phone call with **that branch's own number**, not
 one shared line. Per-product buttons carry their product name into the
@@ -247,7 +247,7 @@ else to update.
 
 ## Order cart ("Add to Cart")
 
-Every product — in the homepage grid and in the Products page showcase —
+Every product — in the homepage grid and in the Products page catalogue —
 now has an **Add to Cart** button alongside the existing "Order Now" and
 "WhatsApp" buttons. A cart icon appears in the navigation on every page,
 with a badge showing how many items are in it.
@@ -279,38 +279,32 @@ with a badge showing how many items are in it.
 `js/config.js` — the cart icon, drawer, and checkout link are already
 present on every page via `js/cart.js` and need no further wiring.
 
-## Scroll-linked product showcase (Products page)
+## Product catalogue (Products page)
 
-Instead of a plain grid, the Products page presents the range **one product
-at a time**, pinned in place while the visitor scrolls: each product's photo
-and description slide in from the right and exit to the left, directly tied
-to scroll position (not a one-shot animation — scrolling up reverses it,
-scrolling fast skips ahead, exactly like Apple's product pages).
+The Products page presents the full range as a **browsable catalogue**,
+grouped into sections by category (Packaged (Bales) Drinking Water, PET
+Bottle Drinking Water, Refills, Water Dispenser/Pumps, Bulk Raw Water) in
+the same order they're listed in `js/config.js` → `products`. Each
+category is its own **3D "coverflow" carousel** — the active product sits
+centered and upright, the rest fan out to either side, progressively
+smaller and rotated, like flipping through a stack of photos.
 
 **How it works:**
-- `js/scroll-showcase.js` reads the same `products` array from
-  `js/config.js` used everywhere else, so adding/editing a product there
-  automatically updates the showcase too — no separate content to maintain.
-- The section's scroll distance is set in JS based on the number of
-  products, then a sticky inner viewport translates a horizontal track of
-  panels as the visitor scrolls through that distance.
-- A counter ("01 / 09"), a column of dots, and a scroll hint help orient the
-  visitor; dots are clickable to jump straight to a product.
-- **Accessibility & fallback:** if the visitor has "reduce motion" enabled
-  (or JavaScript doesn't run), CSS alone renders the exact same content as a
-  normal vertical stack — nothing is hidden, nothing scroll-jacks.
-
-**Adjusting the pacing:** each `.showcase` element in `products.html` has
-`data-vh-per-panel` (desktop) and `data-vh-per-panel-mobile` attributes —
-these control how many viewport-heights of scrolling each product gets.
-Lower them for a snappier feel, raise them to slow it down.
-
-The showcase's background is a real photo (`images/showcase-photo-desktop.jpg`
-/ `images/showcase-photo-mobile.jpg`) that stays fixed in place while the
-product panels slide over it, with a navy scrim for text contrast. Swap
-those two files (same names) to change it. It's automatically hidden in the
-reduce-motion/no-JS fallback so it never stretches oddly behind the plain
-stacked layout.
+- `renderCatalogue()` in `js/main.js` walks the `products` array once,
+  starting a new category section every time the `category` value changes.
+  Editing, adding, removing, or reordering a product in `js/config.js`
+  updates the catalogue automatically — nothing else to touch.
+- `js/coverflow.js` handles the 3D positioning, arrow buttons, dot
+  navigation, drag/swipe (mouse and touch), and left/right arrow-key
+  navigation while hovering a carousel. Clicking a visible side card also
+  brings it to the center.
+- Below each carousel, an info panel shows the centered product's name,
+  category tag, description, and the same Order Now / Add to Cart /
+  WhatsApp buttons used everywhere else on the site — it updates live as
+  you navigate.
+- A category with only one product (Water Dispenser/Pumps, Bulk Raw Water)
+  skips the carousel controls entirely and just shows that single card
+  with its info panel — no pointless arrows for one item.
 
 ## Editing business details (one file to rule them all)
 
@@ -359,7 +353,7 @@ into 5 categories, in this order:
    range
 
 Every product list on the site — the homepage grid, the Products page
-scroll showcase, the Contact form's product dropdown, and the cart —
+product catalogue, the Contact form's product dropdown, and the cart —
 reads from this single array in the order it's written, category by
 category. To add, remove, reorder, or re-categorise a product, edit it
 here; nothing else needs to change. Each product needs a unique `id`
