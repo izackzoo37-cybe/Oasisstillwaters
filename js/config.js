@@ -108,14 +108,7 @@ window.OASIS = {
   // same file name or update the path).
   products: [
     // ---- 1. Packaged (Bales) Drinking Water (300ml – 1.5L) ----
-    {
-      id: "300ml",
-      name: "300ml Bottle",
-      size: "300ml",
-      blurb: "Compact and convenient — perfect for lunchboxes, meetings and on-the-go sips.",
-      image: "images/products/300ml.svg",
-      category: "Packaged (Bales) Drinking Water",
-    },
+    
     {
       id: "500ml",
       name: "500ml Bottle",
@@ -150,14 +143,7 @@ window.OASIS = {
     },
 
     // ---- 2. PET Bottle Drinking Water (3L – 20L) ----
-    {
-      id: "3l",
-      name: "3 Litre PET Bottle",
-      size: "3L",
-      blurb: "A convenient mid-size PET bottle — great for small families, offices or quick top-ups.",
-      image: "images/products/3L.svg",
-      category: "PET Bottle Drinking Water",
-    },
+    
     {
       id: "5l",
       name: "5 Litre PET Bottle",
