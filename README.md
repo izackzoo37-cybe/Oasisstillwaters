@@ -407,3 +407,5 @@ in the `<meta>` tags and `sitemap.xml` to your real domain.
 Modern evergreen browsers (Chrome, Safari, Edge, Firefox) on both desktop and
 mobile. Built mobile-first with a responsive hamburger menu, a floating
 WhatsApp button, and a sticky call/WhatsApp bar on small screens.
+
+- Christmas snow: `js/snow.js` adds falling crystal snowflakes, snow dots and soft bokeh on every page. Remove its `<script>` line (or set `window.OASIS_SNOW = false`) to switch it off after the season.

@@ -1019,3 +1019,6 @@ html.cart-open{ overflow: hidden; }
   padding:10px 16px; border-radius:8px; z-index:1000; font-weight:700; transition: top .2s ease;
 }
 .skip-link:focus{ top:12px; }
+
+/* ===== Christmas snow overlay ===== */
+.snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
