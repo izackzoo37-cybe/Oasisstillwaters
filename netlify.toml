@@ -1,13 +1,18 @@
 # Deployment config for Netlify.
 # HTTPS is provided automatically by Netlify — no extra setup needed.
 #
-# The static website is served by Netlify. Online ordering, the admin API
-# and the blog are served by the Node.js backend (backend/ folder), which
-# Netlify reaches through the proxy rules below, so visitors only ever see
+# The static website is served by Netlify. Online ordering and the admin API
+# are served by the Node.js backend (backend/ folder), which Netlify reaches
+# through the proxy rules below, so visitors only ever see
 # oasisstillwaters.co.ke.
 #
+# The blog is built into plain files on every deploy (the build command
+# below), from the backend's articles, so /blog keeps working even when the
+# backend is down. The backend triggers a new deploy whenever an article
+# changes (NETLIFY_BUILD_HOOK on the backend).
+#
 # >>> After deploying the backend, replace  oasis-api.onrender.com  below
-# >>> with your backend's address (4 places). See DEPLOYMENT.md.
+# >>> with your backend's address (2 places). See DEPLOYMENT.md.
 #
 # `signed = "API_SIGNATURE_TOKEN"` makes Netlify sign every proxied request
 # with the secret stored in the Netlify environment variable
@@ -16,6 +21,10 @@
 
 [build]
   publish = "."
+  command = "node backend/scripts/build-static-blog.js"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [[headers]]
   for = "/*"
@@ -73,6 +82,13 @@
   status = 301
   force = true
 
+# /blog is a folder of files made by the build command (blog/index.html).
+[[redirects]]
+  from = "/blog"
+  to = "/blog/index.html"
+  status = 200
+  force = true
+
 # ---- Proxies to the Node.js backend ----
 [[redirects]]
   from = "/api/*"
@@ -81,23 +97,12 @@
   force = true
   signed = "API_SIGNATURE_TOKEN"
 
+# Article photos copied by the build are served as files; anything else
+# (e.g. a photo uploaded since the last build) comes from the backend.
 [[redirects]]
   from = "/uploads/*"
   to = "https://oasis-api.onrender.com/uploads/:splat"
   status = 200
-  force = true
+  force = false
   signed = "API_SIGNATURE_TOKEN"
 
-[[redirects]]
-  from = "/blog"
-  to = "https://oasis-api.onrender.com/blog"
-  status = 200
-  force = true
-  signed = "API_SIGNATURE_TOKEN"
-
-[[redirects]]
-  from = "/blog/*"
-  to = "https://oasis-api.onrender.com/blog/:splat"
-  status = 200
-  force = true
-  signed = "API_SIGNATURE_TOKEN"

@@ -7,3 +7,7 @@ backend/.env
 *.db-shm
 .DS_Store
 Thumbs.db
+
+# Made by the Netlify build (backend/scripts/build-static-blog.js)
+/blog/
+/uploads/

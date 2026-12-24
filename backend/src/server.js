@@ -15,6 +15,7 @@ if (cfg.isProd && !cfg.proxySecret) {
 }
 
 const app = createApp(cfg);
+app.locals.ctx.staticBlog.start();
 const server = app.listen(cfg.port, () => {
   console.log(`Oasis API listening on :${cfg.port} (${cfg.nodeEnv})${cfg.serveStatic ? " — also serving the website" : ""}`);
 });

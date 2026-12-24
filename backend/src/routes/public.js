@@ -98,6 +98,13 @@ module.exports = function publicRoutes(ctx) {
     res.json(result);
   });
 
+  // The whole public blog in one response, read by the Netlify build that
+  // makes the static copy of /blog (so the blog stays up when this server is down).
+  r.get("/blog-export", (_req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.json(blog.exportPublished(db));
+  });
+
   r.get("/blog/:slug", (req, res) => {
     const post = blog.getPublishedBySlug(db, req.params.slug);
     if (!post) return res.status(404).json({ error: "Article not found." });

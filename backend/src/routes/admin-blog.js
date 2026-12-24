@@ -12,6 +12,17 @@ module.exports = function adminBlog(ctx) {
   const { db } = ctx;
   const r = express.Router();
 
+  // Any successful change to articles or categories refreshes Netlify's
+  // static copy of the blog.
+  r.use((req, res, next) => {
+    if (req.method !== "GET" && ctx.staticBlog) {
+      res.on("finish", () => {
+        if (res.statusCode < 400) ctx.staticBlog.trigger("Blog updated in the dashboard");
+      });
+    }
+    next();
+  });
+
   /* ---------------- categories (declared before /:id) ---------------- */
 
   const catSchema = z.object({

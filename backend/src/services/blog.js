@@ -72,7 +72,7 @@ function related(db, post, n = 3) {
 }
 
 function publicCategories(db) {
-  return db.prepare(`SELECT c.id, c.name, c.slug, COUNT(p.id) AS count FROM blog_categories c
+  return db.prepare(`SELECT c.id, c.name, c.slug, c.description, COUNT(p.id) AS count FROM blog_categories c
     JOIN blog_posts p ON p.category_id = c.id AND ${PUBLIC_WHERE}
     GROUP BY c.id ORDER BY c.name`).all({ now: now() });
 }
@@ -80,6 +80,31 @@ function publicCategories(db) {
 function allPublishedForSitemap(db) {
   return db.prepare(`SELECT slug, updated_at, published_at FROM blog_posts p WHERE ${PUBLIC_WHERE} ORDER BY published_at DESC`)
     .all({ now: now() });
+}
+
+/**
+ * Everything the public blog shows, in one payload, for the static copy that
+ * Netlify builds (backend/scripts/build-static-blog.js). Published articles
+ * only, with their full content and the "related" cards each article shows.
+ */
+function exportPublished(db) {
+  const slugs = db.prepare(`SELECT p.slug FROM blog_posts p WHERE ${PUBLIC_WHERE} ORDER BY p.published_at DESC, p.id DESC`)
+    .all({ now: now() });
+  const clean = (p) => {
+    delete p.author_id;
+    delete p.deleted_at;
+    delete p.status;
+    return p;
+  };
+  const posts = slugs.map(({ slug }) => {
+    const post = getPublishedBySlug(db, slug);
+    post.related = related(db, post, 3).map((r) => {
+      delete r.content;
+      return clean(r);
+    });
+    return clean(post);
+  });
+  return { generated_at: now(), posts, categories: publicCategories(db) };
 }
 
 /* ---------------- admin ---------------- */
@@ -128,6 +153,6 @@ function uniqueSlug(db, wanted, exceptId) {
 }
 
 module.exports = {
-  listPublished, getPublishedBySlug, related, publicCategories, allPublishedForSitemap,
+  listPublished, getPublishedBySlug, related, publicCategories, allPublishedForSitemap, exportPublished,
   adminList, getById, stats, uniqueSlug, shape,
 };

@@ -16,8 +16,10 @@
     "create-admin": "node scripts/create-admin.js",
     "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
     "test:e2e": "node test/e2e/site.e2e.js",
-    "test:all": "npm test && npm run test:e2e",
-    "backup": "node scripts/backup.js"
+    "test:all": "npm test && npm run test:e2e && npm run test:e2e:offline",
+    "backup": "node scripts/backup.js",
+    "test:e2e:offline": "node test/e2e/offline.e2e.js",
+    "build:blog": "node scripts/build-static-blog.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.10.0",

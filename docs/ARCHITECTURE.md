@@ -20,12 +20,26 @@ but none existed, all of those were **added**. The frontend stack
 
 ```
 Browser ── oasisstillwaters.co.ke (Netlify) ─┬─ static pages, /admin/ (HTML/JS/CSS)
-                                             └─ /api/*, /blog*, /uploads/*  ── signed proxy ──► Node.js backend
-                                                                                                 ├─ Express API
-                                                                                                 ├─ server-rendered blog
-                                                                                                 └─ SQLite (better-sqlite3) + uploads on a persistent disk
+                                             ├─ /blog* — static copy, built on each deploy from /api/blog-export
+                                             └─ /api/*, /uploads/*  ── signed proxy ──► Node.js backend
+                                                                                         ├─ Express API
+                                                                                         ├─ blog renderer (shared with the build)
+                                                                                         ├─ calls the Netlify build hook after blog changes
+                                                                                         └─ SQLite (better-sqlite3) + uploads on a persistent disk
 ```
 
+- **Works without the backend.** `/blog` is a set of static files written by
+  `backend/scripts/build-static-blog.js` during the Netlify build, using the
+  same templates as the backend. The build reads `/api/blog-export` through the
+  live site; if that fails it reuses the previous copy (`/blog/posts.json`),
+  and failing that, the four articles bundled in the repository. Article photos
+  under `/uploads/` are copied too. The backend calls `NETLIFY_BUILD_HOOK`
+  about 20 s after any blog change (and when a scheduled article's time
+  arrives), so the copy stays current. In the browser, `js/api.js` gives
+  every request a timeout (8 s for reads, 20 s for orders) and marks network
+  errors, timeouts and 502–504 answers as `offline`; on that, checkout switches
+  to WhatsApp ordering (same form, branch required, full order in the message)
+  and tracking points to WhatsApp.
 - **Same origin.** The browser only ever talks to the website's domain, so
   there is no CORS. Admin cookies can be `SameSite=Strict`, and CSRF
   protection stays simple.
@@ -86,7 +100,8 @@ with 400 (validation), 401 (not signed in), 403 (no permission / CSRF),
 | `POST /api/orders/lookup` | `{ reference, phone }` → status, items, totals only. Rate limited (10 per 15 min). There is deliberately no `GET` by reference or id |
 | `GET /api/blog?page=&category=` | Published articles (9 per page) |
 | `GET /api/blog/:slug` | One published article |
-| `GET /blog`, `/blog/category/:slug`, `/blog/:slug` | Server-rendered HTML pages |
+| `GET /api/blog-export` | Every published article with content and related cards, plus categories (read by the Netlify build) |
+| `GET /blog`, `/blog/category/:slug`, `/blog/:slug` | Server-rendered HTML pages (local development; the live site serves the static copy) |
 | `GET /blog/sitemap.xml`, `/blog/feed.xml` | Sitemap and RSS |
 | `GET /health` | Liveness check (the only path exempt from the proxy signature) |
 
@@ -128,7 +143,7 @@ with 400 (validation), 401 (not signed in), 403 (no permission / CSRF),
 
 ## 6. Tests
 
-`backend/test/` (run `npm test`): **39 API tests** with an in-memory
+`backend/test/` (run `npm test`): **44 API tests** with an in-memory
 database, covering product browsing, checkout validation, order creation and
 pricing, snapshots, duplicate prevention, honeypot, lookup privacy, rate
 limits, admin listing/search/filters, status updates and history, notes,
@@ -136,7 +151,11 @@ price editing, settings, auth and session security, CSRF, role
 authorization, signed-proxy enforcement, blog create/edit/draft/publish/
 unpublish/schedule/delete/restore/preview, XSS sanitising, categories,
 pagination, public visibility, uploads (valid, fake, oversize, traversal)
-and persistence across restarts.
+persistence across restarts, the blog export, build-hook triggering, and the
+static blog build with the backend up and down. `npm run test:e2e:offline`
+runs the website in a browser with the backend down: static blog, automatic
+WhatsApp checkout (including a backend that never answers and an order that
+fails mid-checkout) and tracking.
 
 `backend/test/e2e/site.e2e.js` (run `npm run test:e2e`): **13 browser
 checks**, including the existing pages loading without errors, cart

@@ -85,6 +85,15 @@
         <a href="products.html" class="btn btn--navy">Browse Products</a>
       </div>
 
+      <div class="checkout-state checkout-sent" data-checkout-state="whatsapp-sent" hidden>
+        <h2>Now tap Send in WhatsApp</h2>
+        <p>We've opened WhatsApp with your order addressed to <strong data-sent-branch>our team</strong>. Your order is placed once you send that message. The branch will reply to confirm availability, delivery and payment.</p>
+        <div class="btn-row">
+          <a href="#" class="btn btn--whatsapp" data-sent-again target="_blank" rel="noopener">Open WhatsApp again</a>
+          <a href="products.html" class="btn btn--outline-navy">Continue shopping</a>
+        </div>
+      </div>
+
       <form id="checkout-form" class="checkout-grid" data-checkout-state="ready" novalidate hidden>
         <div class="checkout-main">
           <div class="form-card">
@@ -165,9 +174,13 @@
               <div class="summary-total"><dt>Total</dt><dd data-summary-total>KES 0</dd></div>
             </dl>
             <p class="summary-pending" data-summary-pending hidden>Some items are priced on request. We'll confirm the final total when we call you.</p>
+            <div class="checkout-offline" role="status" data-offline-note hidden>
+              <strong>Your order will go by WhatsApp</strong>
+              <p data-offline-why>Online ordering isn't available right now.</p>
+            </div>
             <div class="checkout-error" role="alert" data-checkout-error hidden></div>
             <button type="submit" class="btn btn--gold btn--block" data-submit>Place Order</button>
-            <p class="summary-note">No payment is taken now. Our team will contact you to confirm availability, delivery and payment.</p>
+            <p class="summary-note" data-summary-note>No payment is taken now. Our team will contact you to confirm availability, delivery and payment.</p>
             <div class="summary-links">
               <a href="products.html">← Continue shopping</a>
               <a href="#" data-whatsapp-order>Prefer WhatsApp? Send this order there</a>

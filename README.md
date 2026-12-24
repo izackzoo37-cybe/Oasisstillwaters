@@ -7,6 +7,8 @@ December 2026 upgrade, a small **Node.js backend** (in `backend/`) adds:
 - **Online ordering**: cart with prices, checkout (delivery or branch
   collection), order reference and confirmation, order tracking. There is
   no online payment: staff confirm availability, delivery and payment by phone.
+  If the backend can't be reached, checkout switches by itself to sending the
+  order to the chosen branch on WhatsApp, as the site did before.
 - **Admin dashboard** at `/admin/`: orders (search, filter, status, notes,
   print), products (prices, availability, photos), settings, staff accounts.
 - **Blog CMS**: write, preview, schedule, publish, unpublish, delete and
@@ -26,7 +28,7 @@ Oasisstillwaters/
 ├── products.html             Products (catalogue with live prices)
 ├── about.html                About Us
 ├── business.html             Business & Events
-├── blog.html                 Layout template for the server-rendered /blog pages
+├── blog.html                 Layout template for the /blog pages (built on each deploy)
 ├── locations.html            Locations & Coverage
 ├── contact.html              Contact & Order (WhatsApp enquiry form)
 ├── checkout.html             Checkout (online ordering)              ← new
@@ -126,9 +128,11 @@ audio is stripped anyway, since the video is always muted.
 
 The blog is managed in **Admin → Blog** and served at **/blog** (listing,
 category pages, pagination) and **/blog/&lt;article-url&gt;** (article,
-related articles, share buttons). The backend renders these pages inside the
-site's normal header and footer, which it reads from `blog.html`, so edit the
-header and footer there as on any other page. Search engines and WhatsApp or
+related articles, share buttons). Each Netlify deploy builds these pages as
+plain files from the backend's articles, inside the site's normal header and
+footer taken from `blog.html` (edit the header and footer there as on any
+other page), so the blog stays online even when the backend is down. The
+backend asks Netlify to rebuild whenever an article changes. Search engines and WhatsApp or
 Facebook link previews get full titles, descriptions and images.
 
 The four articles that used to be hard-coded in `blog.html` (Our Story,

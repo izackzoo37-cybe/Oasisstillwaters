@@ -56,6 +56,9 @@
 
     var settings = { delivery_fee: 0, delivery_enabled: true, collection_enabled: true, branches: [] };
     var submitting = false;
+    // "online": orders go to the ordering system. "whatsapp": it couldn't be
+    // reached, so the same form sends the order to a branch on WhatsApp.
+    var mode = "online";
     // One key per checkout attempt: resubmitting (double tap, retry after a
     // network error) can never create a second order.
     var idempotencyKey = randomKey();
@@ -114,8 +117,10 @@
       $all(".choice").forEach(function (el) {
         el.classList.toggle("is-selected", el.getAttribute("data-method") === m);
       });
-      $("[data-branch-label]").textContent = m === "collection" ? "Branch to collect from *" : "Nearest branch";
-      $("[data-branch-optional]").hidden = m === "collection";
+      $("[data-branch-label]").textContent = m === "collection"
+        ? "Branch to collect from *"
+        : mode === "whatsapp" ? "Branch to send your order to *" : "Nearest branch";
+      $("[data-branch-optional]").hidden = m === "collection" || mode === "whatsapp";
       renderSummary();
     }
 
@@ -157,6 +162,9 @@
         if (!data.delivery_address) errors.delivery_address = "Add your address or directions so our rider can find you.";
       } else if (!data.preferred_branch) {
         errors.preferred_branch = "Choose the branch you'll collect from.";
+      }
+      if (mode === "whatsapp" && !data.preferred_branch && !errors.preferred_branch) {
+        errors.preferred_branch = "Choose the branch that should receive your order.";
       }
       return errors;
     }
@@ -204,6 +212,73 @@
       }
     }
 
+    var WA_ICON = '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.8h.01c6.62 0 12.02-5.4 12.02-12.03C28.05 8.4 22.65 3 16.02 3z"/></svg>';
+
+    function whatsappMessage(d, branch) {
+      var t = window.OasisCart.totals();
+      var lines = t.lines.map(function (l) {
+        var p = l.product;
+        return "- " + p.name + " x" + l.quantity + (p.price != null ? " (" + fmt(p.price) + " each)" : "");
+      });
+      var out = ["Hello Oasis Still Waters" + (branch ? " (" + branch.name + ")" : "") + ", I'd like to place an order.", ""];
+      if (d.customer_name) out.push("Name: " + d.customer_name);
+      if (d.customer_phone) out.push("Phone: " + d.customer_phone);
+      if (d.customer_email) out.push("Email: " + d.customer_email);
+      out.push("");
+      if (d.delivery_method === "collection") {
+        out.push("Collection from: " + (branch ? branch.name : "the branch"));
+      } else if (d.delivery_location || d.delivery_address) {
+        out.push("Delivery to: " + [d.delivery_location, d.delivery_address].filter(Boolean).join(", "));
+      }
+      out.push("", "Order:");
+      out = out.concat(lines);
+      if (t.subtotal && !t.pricePending) out.push("", "Total shown on the website: " + fmt(t.subtotal));
+      if (d.order_notes) out.push("", "Notes: " + d.order_notes);
+      out.push("", "Please confirm availability, pricing and delivery.");
+      return out.join("\n");
+    }
+
+    function whatsappTarget(d) {
+      var branch = branchById(d.preferred_branch) || (CFG.branches || [])[0] || null;
+      var intl = branch ? branch.whatsappIntl : CFG.business && CFG.business.whatsappIntl;
+      return { branch: branch, url: waUrl(intl, whatsappMessage(d, branch)) };
+    }
+
+    function enterWhatsAppMode(why) {
+      var btn = $("[data-submit]");
+      submitting = false;
+      btn.disabled = false;
+      btn.classList.remove("is-loading", "btn--gold");
+      btn.classList.add("btn--whatsapp");
+      btn.innerHTML = WA_ICON + "Send Order via WhatsApp";
+      var note = $("[data-offline-note]");
+      $("[data-offline-why]", note).textContent = why;
+      note.hidden = false;
+      $("[data-summary-note]").textContent = "Your order goes to the branch you choose. No payment is taken now; they'll reply to confirm availability, delivery and payment.";
+      $("[data-whatsapp-order]").hidden = true;
+      if (mode === "whatsapp") return;
+      mode = "whatsapp";
+      form.classList.add("is-whatsapp-mode");
+      applyMethod();
+    }
+
+    function sendViaWhatsApp(d) {
+      var target = whatsappTarget(d);
+      saveInfo(d);
+      window.open(target.url, "_blank", "noopener");
+      $("[data-sent-branch]").textContent = target.branch ? target.branch.name : "our team";
+      $("[data-sent-again]").href = target.url;
+      mode = "sent";
+      window.OasisCart.clear();
+      showState("whatsapp-sent");
+      var sentEl = $("[data-checkout-state='whatsapp-sent']");
+      var heading = $("h2", sentEl);
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+      var top = sentEl.getBoundingClientRect().top + window.pageYOffset - 120;
+      window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    }
+
     form.addEventListener("change", function (e) {
       if (e.target.name === "delivery_method") applyMethod();
     });
@@ -211,7 +286,7 @@
       if (e.target.name) setFieldError(e.target.name, "");
     });
     document.addEventListener("oasis:cart-changed", function () {
-      if (!$("[data-checkout-state='loading']").hidden) return;
+      if (!$("[data-checkout-state='loading']").hidden || mode === "sent") return;
       renderSummary();
     });
 
@@ -230,6 +305,7 @@
         if (first) first.focus();
         return;
       }
+      if (mode === "whatsapp") return sendViaWhatsApp(data);
       submitting = true;
       var btn = $("[data-submit]");
       btn.disabled = true;
@@ -248,6 +324,12 @@
           window.location.href = "order-confirmation.html?ref=" + encodeURIComponent(res.order.reference);
         })
         .catch(function (err) {
+          if (err.offline || err.status >= 500) {
+            enterWhatsAppMode("We couldn't reach our online ordering just now, so this order will go to the branch on WhatsApp. Your details are kept: choose a branch if needed and tap the green button.");
+            var branchSel = form.elements.preferred_branch;
+            (branchSel.value ? btn : branchSel).focus();
+            return;
+          }
           submitting = false;
           btn.disabled = false;
           btn.classList.remove("is-loading");
@@ -264,27 +346,14 @@
               }
             }).catch(function () {});
           }
-          var msg = err.message;
-          if (!err.status) msg = "We couldn't reach our ordering system. Check your connection and try again, or send the order on WhatsApp below.";
-          setError(msg);
+          setError(err.message);
         });
     });
 
-    // Keep the old WhatsApp ordering route available as an alternative.
+    // The WhatsApp route stays available as an alternative at all times.
     $("[data-whatsapp-order]").addEventListener("click", function (e) {
       e.preventDefault();
-      var d = collect();
-      var branch = branchById(d.preferred_branch) || (CFG.branches || [])[0];
-      var intl = branch ? branch.whatsappIntl : CFG.business && CFG.business.whatsappIntl;
-      var lines = window.OasisCart.totals().lines.map(function (l) { return "- " + l.product.name + " x" + l.quantity; });
-      var msg = ["Hello Oasis Still Waters" + (branch ? " (" + branch.name + ")" : "") + ", I'd like to place an order.", ""]
-        .concat(d.customer_name ? ["Name: " + d.customer_name] : [])
-        .concat(d.customer_phone ? ["Phone: " + d.customer_phone] : [])
-        .concat(d.delivery_method === "delivery" && d.delivery_location ? ["Delivery to: " + d.delivery_location + (d.delivery_address ? " — " + d.delivery_address : "")] : [])
-        .concat(d.delivery_method === "collection" ? ["I'll collect from the branch."] : [])
-        .concat(["", "Order:"], lines, ["", "Please confirm availability, pricing and delivery."])
-        .join("\n");
-      window.open(waUrl(intl, msg), "_blank", "noopener");
+      window.open(whatsappTarget(collect()).url, "_blank", "noopener");
     });
 
     // Load settings + products, then show the form.
@@ -294,8 +363,7 @@
     ]).then(function (res) {
       var s = res[0];
       if (s) settings = s;
-      else setError("Online ordering is temporarily unavailable. You can still send your order on WhatsApp below, or call us.");
-      if (!s) $("[data-submit]").disabled = true;
+      else enterWhatsAppMode("Online ordering isn't available right now, so your order will be sent to the branch on WhatsApp instead. Fill in your details as usual.");
 
       var branches = (s && s.branches) || (CFG.branches || []).map(function (b) { return { id: b.id, name: b.name }; });
       var select = form.elements.preferred_branch;
@@ -403,7 +471,14 @@
           result.innerHTML = trackResultHTML(res.order);
         })
         .catch(function (err) {
-          status.textContent = err.status ? err.message : "We couldn't reach our system. Please try again shortly.";
+          if (err.offline || err.status >= 500) {
+            var intl = CFG.business && CFG.business.whatsappIntl;
+            status.innerHTML = "Order tracking isn't available right now. For an update on order " + esc(reference) +
+              ', <a href="' + esc(waUrl(intl, "Hello Oasis Still Waters, could I have an update on my order " + reference + "?")) +
+              '" target="_blank" rel="noopener">message us on WhatsApp</a> or call your branch.';
+          } else {
+            status.textContent = err.message;
+          }
           status.className = "form-status error";
         });
     });

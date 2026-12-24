@@ -43,6 +43,9 @@ function loadConfig(overrides = {}) {
     // (x-nf-sign) made with this secret, so the API can only be reached
     // through oasisstillwaters.co.ke and client IPs can be trusted.
     proxySecret: env.NETLIFY_PROXY_SECRET || "",
+    // Netlify build hook URL. When set, article and category changes ask
+    // Netlify to rebuild the static copy of the blog (see DEPLOYMENT.md).
+    netlifyBuildHook: env.NETLIFY_BUILD_HOOK || "",
     // Serve the static frontend from this process (local dev / e2e tests only).
     serveStatic: bool(env.SERVE_STATIC, false),
     sessionDays: int(env.SESSION_DAYS, 7),

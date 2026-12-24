@@ -8,13 +8,28 @@ staff only ever see `oasisstillwaters.co.ke`:
 | Address on your site | Served by |
 |---|---|
 | `/`, `/products.html`, `/checkout.html`, `/admin/` … | Netlify (static files, as today) |
+| `/blog`, `/blog/*` | Netlify: plain files built from the backend's articles on every deploy |
 | `/api/*` | Backend: products, orders, admin, blog data |
-| `/blog`, `/blog/*` | Backend: blog pages rendered inside the site layout |
-| `/uploads/*` | Backend: images uploaded in the dashboard |
+| `/uploads/*` | Netlify's copy for article photos, otherwise the backend |
 
 ```
 Visitor ──► oasisstillwaters.co.ke (Netlify) ──signed proxy──► Node backend ──► SQLite on a persistent disk
+                  ▲                                                   │
+                  └──── rebuild the blog when an article changes ─────┘
 ```
+
+**When the backend is down, asleep or unreachable:**
+
+- The **blog** keeps working: it's a copy on Netlify, not served by the backend.
+  A deploy made while the backend is down reuses the previous copy, so articles
+  never disappear.
+- **Checkout switches to WhatsApp ordering by itself.** Customers fill in the
+  same form, pick a branch, and the order opens in WhatsApp addressed to that
+  branch, with every item and detail. This also happens if an order fails
+  while it's being placed, and when the backend takes more than 8 seconds to
+  answer (for example while a sleeping server wakes up).
+- **Product pages** show the products from `js/config.js` with "Price on
+  request", and **order tracking** points customers to WhatsApp.
 
 The steps below use **Render** (render.com) because it is simple and has a
 persistent disk. Any host that runs Node.js 20+ with a persistent disk
@@ -82,11 +97,32 @@ website, and it can see each visitor's real IP address for rate limiting.
 
 ## 3. Point Netlify at the backend
 
-In `netlify.toml`, replace `oasis-api.onrender.com` (4 places) with your
-backend address from step 1, commit and push. Netlify redeploys the site.
+In `netlify.toml`, replace `oasis-api.onrender.com` (2 places: `/api/*` and
+`/uploads/*`) with your backend address from step 1, commit and push. Netlify
+redeploys the site.
+
+Each Netlify deploy now runs a short build command
+(`node backend/scripts/build-static-blog.js`, already set in `netlify.toml`)
+that copies the blog from the backend into plain files. Nothing to install.
 
 Then open `https://www.oasisstillwaters.co.ke/blog`. You should see the blog
 with the four articles.
+
+## 3b. Let the backend refresh the blog
+
+So that a new or edited article appears on the website within a couple of
+minutes, give the backend Netlify's build hook:
+
+1. Netlify → your site → **Site configuration** → **Build & deploy** →
+   **Continuous deployment** → **Build hooks** → **Add build hook**.
+   Name it `Blog updates`, branch `main`, save, and copy the URL it shows.
+2. Render → your service → **Environment** → add `NETLIFY_BUILD_HOOK` with
+   that URL. Save.
+
+From then on, every change in Admin → Blog (publish, edit, delete, categories)
+starts a Netlify deploy about 20 seconds later; scheduled articles trigger one
+when their time arrives. Treat the hook URL like a password: anyone with it can
+start deploys.
 
 ## 4. Create the first administrator
 
@@ -117,6 +153,8 @@ account's password.
 - [ ] `NETLIFY_PROXY_SECRET` (Render) = `API_SIGNATURE_TOKEN` (Netlify)
 - [ ] Opening the backend address directly, e.g. `https://oasis-api.onrender.com/api/products`, shows **Forbidden** (proves the secret works)
 - [ ] `/blog` and an article open on your domain
+- [ ] Publish a test article → it appears on `/blog` within about 2 minutes (then delete it)
+- [ ] Netlify → Deploys: the latest deploy log shows `[blog] … (source: backend)`
 - [ ] Prices set in Admin → Products show on the Products page
 - [ ] Place a test order on your phone → it appears in Admin → Orders → mark it **Cancelled** afterwards
 - [ ] Track the test order on `/track-order.html`
@@ -147,8 +185,10 @@ cd backend
 npm install
 npm run dev            # website + API on http://localhost:8787
 npm run create-admin -- --email you@example.com --name "You"
-npm test               # API tests (39)
+npm test               # API tests (44)
 npm run test:e2e       # browser tests; first: npm i -D playwright && npx playwright install chromium
+npm run test:e2e:offline   # the website with the backend down: static blog + WhatsApp fallback
+npm run build:blog     # build the static blog into ../blog/ (as Netlify does)
 ```
 
 `npm run dev` serves the website and backend together, so
@@ -159,8 +199,10 @@ will live. The local database is `backend/data/oasis.db` (ignored by Git).
 
 | Symptom | Likely cause |
 |---|---|
-| Products show "Price on request" everywhere and checkout says ordering is unavailable | Backend unreachable: check the `netlify.toml` address and the Render service status |
+| Products show "Price on request" everywhere and checkout says "Your order will go by WhatsApp" | Backend unreachable: check the `netlify.toml` address and the Render service status. Customers can still order on WhatsApp meanwhile |
+| A new article doesn't appear on `/blog` | `NETLIFY_BUILD_HOOK` missing or wrong on Render, or the Netlify deploy failed: check Netlify → Deploys |
+| Netlify deploy log says `source: previous copy` or `source: repository` | The build couldn't reach the backend, so it kept the last blog. Check the backend, then **Trigger deploy** again |
 | Every request returns **Forbidden** | `API_SIGNATURE_TOKEN` (Netlify) and `NETLIFY_PROXY_SECRET` (Render) differ, or Netlify wasn't redeployed after adding the variable |
 | Admin says "Request origin not allowed" | Using the dashboard from an address other than `SITE_URL`, e.g. the `*.netlify.app` address: add it to `ALLOWED_ORIGINS` |
 | Orders vanished after a restart | No persistent disk, or `DATABASE_PATH` doesn't point at it |
-| Blog header/footer looks outdated | The backend reads `blog.html` from its own copy of the repo; redeploy the backend after changing the header or footer |
+| Blog header/footer looks outdated | The blog pages take their header and footer from `blog.html` at each Netlify deploy: push the change and let Netlify redeploy |

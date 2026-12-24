@@ -15,6 +15,8 @@ const { requireNetlifyProxy } = require("./lib/proxy");
  * @param {object} cfg  from loadConfig()
  * @param {object} [opts] { db }  inject an open database
  */
+const { createStaticBlog } = require("./lib/static-blog");
+
 function createApp(cfg, opts = {}) {
   const db = opts.db || openDb(cfg.databasePath);
   migrate(db);
@@ -36,6 +38,7 @@ function createApp(cfg, opts = {}) {
     shell: cached("shell", () => loadShell(cfg.frontendDir)),
   };
   ctx.views = require("./views/blog")(ctx);
+  ctx.staticBlog = createStaticBlog(cfg, db, opts.staticBlog);
 
   const app = express();
   app.disable("x-powered-by");

@@ -30,3 +30,5 @@ services:
         sync: false
       - key: ORDER_NOTIFY_EMAIL
         sync: false
+      - key: NETLIFY_BUILD_HOOK
+        sync: false          # Netlify → Build & deploy → Build hooks (see DEPLOYMENT.md)

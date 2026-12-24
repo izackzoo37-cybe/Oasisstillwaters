@@ -9,7 +9,7 @@ const { openDb } = require("../src/db");
 const { hashPassword } = require("../src/lib/auth");
 
 /** Fresh app + in-memory database for each test file. */
-function makeApp(overrides = {}) {
+function makeApp(overrides = {}, appOpts = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "oasis-test-"));
   const cfg = loadConfig({
     nodeEnv: "test",
@@ -26,7 +26,7 @@ function makeApp(overrides = {}) {
     ...overrides,
   });
   const db = openDb(cfg.databasePath);
-  const app = createApp(cfg, { db });
+  const app = createApp(cfg, { db, ...appOpts });
   db.prepare("INSERT OR IGNORE INTO users (email, display_name, password_hash, role) VALUES (?, ?, ?, ?)")
     .run("admin@oasis.test", "Ada Admin", hashPassword("admin-password-1"), "admin");
   db.prepare("INSERT OR IGNORE INTO users (email, display_name, password_hash, role) VALUES (?, ?, ?, ?)")
