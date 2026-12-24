@@ -148,7 +148,7 @@
     onScroll();
 
     if (!toggle || !links) return;
-    var mq = window.matchMedia("(max-width: 1180px)");
+    var mq = window.matchMedia("(max-width: 73.75em)");
 
     // Quick actions shown at the bottom of the mobile menu. The phone and
     // WhatsApp links reuse data-oasis, so the branch picker handles them.

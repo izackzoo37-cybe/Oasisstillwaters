@@ -40,6 +40,7 @@ Oasisstillwaters/
 ├── render.yaml               Backend setup on Render (optional)
 ├── robots.txt / sitemap.xml
 ├── css/style.css             All website styling
+├── fonts/figtree/            Self-hosted Figtree font (OFL licence) — no Google Fonts needed
 ├── js/
 │   ├── config.js             ← EDIT THIS for contact info, branches, social links
 │   ├── api.js                Loads live products/prices from the backend   ← new
@@ -53,7 +54,8 @@ Oasisstillwaters/
 │   ├── email.js              Optional EmailJS for the Contact form
 │   └── snow.js               Seasonal falling snow
 ├── videos/
-└── images/
+└── images/                   (product photos are served as optimised .webp; the
+                               original .png files are kept as masters)
 ```
 
 **Products and prices now live in the database** (edit them in Admin →

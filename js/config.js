@@ -114,7 +114,7 @@ window.OASIS = {
       name: "500ml Bottle",
       size: "500ml",
       blurb: "Our best-seller. Easy to carry, ideal for school, gym and daily errands.",
-      image: "images/products/500ml.png",
+      image: "images/products/500ml.webp",
       category: "Packaged (Bales) Drinking Water",
     },
     {
@@ -122,7 +122,7 @@ window.OASIS = {
       name: "1 Litre Bottle",
       size: "1L",
       blurb: "A family-friendly size for the office desk, car or dinner table.",
-      image: "images/products/1L.png",
+      image: "images/products/1L.webp",
       category: "Packaged (Bales) Drinking Water",
     },
     {
@@ -130,7 +130,7 @@ window.OASIS = {
       name: "1.5 Litre Bottle",
       size: "1.5L",
       blurb: "More water, fewer refills — great value for home and small gatherings.",
-      image: "images/products/1_5L.png",
+      image: "images/products/1_5L.webp",
       category: "Packaged (Bales) Drinking Water",
     },
     {
@@ -138,7 +138,7 @@ window.OASIS = {
       name: "Custom Brand Bottle",
       size: "Custom Size",
       blurb: "Personalise your water bottle with your brand or design.",
-      image: "images/products/500ml_custom.png",
+      image: "images/products/500ml_custom.webp",
       category: "Packaged (Bales) Drinking Water",
     },
 
@@ -149,7 +149,7 @@ window.OASIS = {
       name: "5 Litre PET Bottle",
       size: "5L",
       blurb: "A practical mid-size option for small households and offices.",
-      image: "images/products/5L.png",
+      image: "images/products/5L.webp",
       category: "PET Bottle Drinking Water",
     },
     {
@@ -157,7 +157,7 @@ window.OASIS = {
       name: "10 Litre PET Bottle",
       size: "10L",
       blurb: "Stock up with less trips — a favourite for busy homes.",
-      image: "images/products/10L.png",
+      image: "images/products/10L.webp",
       category: "PET Bottle Drinking Water",
     },
     {
@@ -165,7 +165,7 @@ window.OASIS = {
       name: "20 Litre PET Bottle",
       size: "20L",
       blurb: "Our standard bulk container — reliable supply for homes and businesses.",
-      image: "images/products/20L.png",
+      image: "images/products/20L.webp",
       category: "PET Bottle Drinking Water",
     },
 
@@ -176,7 +176,7 @@ window.OASIS = {
       name: "Refill",
       size: "Refill",
       blurb: "Bring back your container of any size for an affordable top-up refill.",
-      image: "images/products/20L_refill.png",
+      image: "images/products/20L_refill.webp",
       category: "Refills",
     },
 
