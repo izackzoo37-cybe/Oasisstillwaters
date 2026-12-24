@@ -18,6 +18,39 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
   }
+  function esc(str) {
+    return escapeAttr(str == null ? "" : str);
+  }
+  function priceHTML(p) {
+    var API = window.OasisAPI;
+    var price = API ? API.formatKes(p.price) : "Price on request";
+    var avail = p.availability || "in_stock";
+    var label = API ? API.availabilityLabel(avail) : "";
+    return (
+      '<div class="price-row">' +
+      '<span class="price' + (p.price == null ? " price--request" : "") + '">' + esc(price) + "</span>" +
+      (label ? '<span class="stock stock--' + esc(avail) + '">' + esc(label) + "</span>" : "") +
+      "</div>"
+    );
+  }
+  function addToCartButton(p) {
+    var out = p.availability === "out_of_stock";
+    return (
+      '<button type="button" class="btn btn--navy btn--sm card-add" data-add-to-cart="' + esc(p.id) + '" data-name="' + esc(p.name) + '"' +
+      (out ? ' disabled aria-disabled="true" title="Out of stock"' : "") + ">" +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
+      (out ? "Out of Stock" : "Add to Cart") + "</button>"
+    );
+  }
+  function whatsappIconButton(p) {
+    var msg = "Hello Oasis Still Waters, I'd like to order: " + p.name + ".";
+    var pickerMsg = "I'd like to order: " + p.name + ".";
+    return (
+      '<a class="btn btn--whatsapp btn--sm btn--icon" target="_blank" rel="noopener" href="' + waLink(msg) + '" data-oasis="whatsapp-href" data-oasis-message="' + escapeAttr(pickerMsg) + '" aria-label="Ask about ' + esc(p.name) + ' on WhatsApp" title="Ask on WhatsApp">' +
+      '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.8h.01c6.62 0 12.02-5.4 12.02-12.03C28.05 8.4 22.65 3 16.02 3z"/></svg>' +
+      "</a>"
+    );
+  }
   function telLink() {
     return "tel:+" + (CFG.business && CFG.business.phoneIntl);
   }
@@ -96,20 +129,89 @@
      3. Mobile nav toggle
      --------------------------------------------------------- */
   function initNav() {
+    var header = document.querySelector(".site-header");
     var toggle = document.querySelector(".nav-toggle");
     var links = document.querySelector(".nav-links");
-    if (!toggle || !links) return;
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!open));
-      links.classList.toggle("is-open", !open);
-    });
-    links.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        toggle.setAttribute("aria-expanded", "false");
-        links.classList.remove("is-open");
+    if (!header) return;
+
+    // Condensed header once the page scrolls (rAF-throttled, passive).
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 12);
+        ticking = false;
       });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (!toggle || !links) return;
+    var mq = window.matchMedia("(max-width: 1180px)");
+
+    // Quick actions shown at the bottom of the mobile menu. The phone and
+    // WhatsApp links reuse data-oasis, so the branch picker handles them.
+    if (!links.querySelector(".nav-quick")) {
+      var quick = document.createElement("div");
+      quick.className = "nav-quick";
+      quick.innerHTML =
+        '<a href="#" class="btn btn--gold btn--block" data-oasis="phone-href">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Now</a>' +
+        '<a href="#" class="btn btn--whatsapp btn--block" data-oasis="whatsapp-href" target="_blank" rel="noopener">' +
+        '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.8h.01c6.62 0 12.02-5.4 12.02-12.03C28.05 8.4 22.65 3 16.02 3z"/></svg>WhatsApp</a>' +
+        '<a href="track-order.html" class="nav-quick-link">Track an order</a>';
+      links.appendChild(quick);
+    }
+    // Stagger index for the menu entrance.
+    links.querySelectorAll(":scope > a").forEach(function (a, i) { a.style.setProperty("--n", i); });
+
+    var backdrop = document.createElement("div");
+    backdrop.className = "nav-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.appendChild(backdrop);
+
+    function focusables() {
+      return Array.prototype.filter.call(links.querySelectorAll("a, button"), function (el) {
+        return el.offsetParent !== null;
+      });
+    }
+    function setOpen(open, returnFocus) {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      links.classList.toggle("is-open", open);
+      backdrop.classList.toggle("is-open", open);
+      document.documentElement.classList.toggle("nav-open", open);
+      if (open) {
+        var f = focusables();
+        if (f.length) setTimeout(function () { f[0].focus({ preventScroll: true }); }, 60);
+      } else if (returnFocus) {
+        toggle.focus({ preventScroll: true });
+      }
+    }
+    function isOpen() { return links.classList.contains("is-open"); }
+
+    toggle.setAttribute("aria-label", "Open menu");
+    toggle.addEventListener("click", function () { setOpen(!isOpen(), true); });
+    backdrop.addEventListener("click", function () { setOpen(false, true); });
+    links.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setOpen(false, false);
     });
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen()) return;
+      if (e.key === "Escape") {
+        setOpen(false, true);
+      } else if (e.key === "Tab") {
+        // Keep keyboard focus inside the open menu (and its toggle).
+        var f = [toggle].concat(focusables());
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    var onMq = function () { if (!mq.matches && isOpen()) setOpen(false, false); };
+    if (mq.addEventListener) mq.addEventListener("change", onMq);
+    else if (mq.addListener) mq.addListener(onMq);
   }
 
   /* ---------------------------------------------------------
@@ -130,7 +232,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0, rootMargin: "0px 0px -6% 0px" }
     );
     els.forEach(function (el) { io.observe(el); });
   }
@@ -138,25 +240,17 @@
   /* ---------------------------------------------------------
      5. Render product cards (used on home + products page)
      --------------------------------------------------------- */
-  function productCardMarkup(p) {
-    var msg = "Hello Oasis Still Waters, I'd like to order: " + p.name + ".";
-    var pickerMsg = "I'd like to order: " + p.name + ".";
+  function productCardMarkup(p, i) {
     return (
-      '<article class="product-card reveal">' +
-      '<div class="thumb"><img src="' + p.image + '" alt="' + p.name + ' — Oasis Still Waters" loading="lazy" width="300" height="380"></div>' +
+      '<article class="product-card reveal" style="--i:' + ((i || 0) % 4) + '">' +
+      '<div class="thumb"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + ' — Oasis Still Waters" loading="lazy" width="300" height="380"></div>' +
       '<div class="body">' +
-      '<span class="tag">' + p.category + "</span>" +
-      "<h3>" + p.name + "</h3>" +
-      "<p>" + p.blurb + "</p>" +
-      '<div class="card-actions">' +
-      '<a class="btn btn--navy btn--sm" href="contact.html?product=' + encodeURIComponent(p.name) + '">Order Now</a>' +
-      '<button type="button" class="btn btn--outline-navy btn--sm" data-add-to-cart="' + p.id + '">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
-      "Add to Cart</button>" +
-      '<a class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener" href="' + waLink(msg) + '" data-oasis="whatsapp-href" data-oasis-message="' + escapeAttr(pickerMsg) + '">' +
-      '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.8h.01c6.62 0 12.02-5.4 12.02-12.03C28.05 8.4 22.65 3 16.02 3z"/></svg>' +
-      "WhatsApp</a>" +
-      "</div></div></article>"
+      '<span class="tag" title="' + esc(p.category) + '">' + esc(p.category) + "</span>" +
+      "<h3>" + esc(p.name) + "</h3>" +
+      "<p>" + esc(p.blurb) + "</p>" +
+      priceHTML(p) +
+      '<div class="card-actions">' + addToCartButton(p) + whatsappIconButton(p) + "</div>" +
+      "</div></article>"
     );
   }
 
@@ -177,12 +271,12 @@
     var pickerMsg = "I'd like to order: " + p.name + ".";
     return (
       '<div class="coverflow-slide' + (isSingle ? " is-active" : "") + '" ' +
-      'data-id="' + p.id + '" ' +
+      'data-id="' + esc(p.id) + '" ' +
       'data-name="' + escapeAttr(p.name) + '" ' +
       'data-blurb="' + escapeAttr(p.blurb) + '" ' +
       'data-category="' + escapeAttr(p.category) + '" ' +
       'data-picker-msg="' + escapeAttr(pickerMsg) + '">' +
-      '<img src="' + p.image + '" alt="' + escapeAttr(p.name) + ' — Oasis Still Waters" loading="lazy">' +
+      '<img src="' + esc(p.image) + '" alt="' + escapeAttr(p.name) + ' — Oasis Still Waters" loading="lazy">' +
       "</div>"
     );
   }
@@ -218,7 +312,7 @@
             "</div>";
         return (
           '<div class="catalogue-group reveal">' +
-          '<h3 class="catalogue-group-title">' + g.category + "</h3>" +
+          '<h3 class="catalogue-group-title">' + esc(g.category) + "</h3>" +
           '<div class="coverflow-wrap">' +
           '<div class="coverflow" data-coverflow>' +
           '<div class="coverflow-track">' +
@@ -236,23 +330,16 @@
   }
 
   function productInfoHTML(p) {
-    var pickerMsg = "I'd like to order: " + p.name + ".";
-    var msg = "Hello Oasis Still Waters, I'd like to order: " + p.name + ".";
     return (
-      '<span class="tag">' + p.category + "</span>" +
-      "<h3>" + p.name + "</h3>" +
-      "<p>" + p.blurb + "</p>" +
-      '<div class="card-actions">' +
-      '<a class="btn btn--navy btn--sm" href="contact.html?product=' + encodeURIComponent(p.name) + '">Order Now</a>' +
-      '<button type="button" class="btn btn--outline-navy btn--sm" data-add-to-cart="' + p.id + '">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
-      "Add to Cart</button>" +
-      '<a class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener" href="' + waLink(msg) + '" data-oasis="whatsapp-href" data-oasis-message="' + escapeAttr(pickerMsg) + '">' +
-      '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.8h.01c6.62 0 12.02-5.4 12.02-12.03C28.05 8.4 22.65 3 16.02 3z"/></svg>' +
-      "WhatsApp</a>" +
-      "</div>"
+      '<span class="tag">' + esc(p.category) + "</span>" +
+      "<h3>" + esc(p.name) + "</h3>" +
+      "<p>" + esc(p.blurb) + "</p>" +
+      priceHTML(p) +
+      '<div class="card-actions">' + addToCartButton(p) + whatsappIconButton(p) + "</div>"
     );
   }
+
+  window.OasisProductInfoHTML = productInfoHTML;
 
   /* ---------------------------------------------------------
      6. Populate the product <select> on the contact/order form
@@ -404,13 +491,22 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    initNav();
     hydrateContacts();
     injectFloatingButtons();
-    initNav();
-    renderProducts('[data-render="products-home"]', { limit: 8 });
-    renderProducts('[data-render="products-all"]');
-    renderCatalogue('[data-render="catalogue"]');
-    hydrateProductSelect();
+    var renderAllProducts = function () {
+      renderProducts('[data-render="products-home"]', { limit: 8 });
+      renderProducts('[data-render="products-all"]');
+      renderCatalogue('[data-render="catalogue"]');
+      hydrateProductSelect();
+      document.querySelectorAll('[data-oasis="product-count"]').forEach(function (el) {
+        if (CFG.products && CFG.products.length) el.textContent = String(CFG.products.length);
+      });
+      // re-bind branch picker / WhatsApp links on freshly rendered buttons
+      hydrateContacts();
+    };
+    if (window.OasisAPI) window.OasisAPI.productsReady.then(renderAllProducts);
+    else renderAllProducts();
     hydrateBranchSelect();
     renderBranches('[data-render="branches"]');
     initOrderForm();

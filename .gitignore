@@ -1,0 +1,9 @@
+# Backend dependencies, local database, uploads and secrets — never commit
+backend/node_modules/
+backend/data/
+backend/.env
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+Thumbs.db

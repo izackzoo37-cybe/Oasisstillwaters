@@ -1,0 +1,32 @@
+# Render Blueprint for the Oasis Still Waters backend (optional — you can
+# also create the service by hand; see DEPLOYMENT.md).
+services:
+  - type: web
+    name: oasis-api
+    runtime: node
+    rootDir: backend
+    plan: starter            # persistent disks need a paid plan
+    region: frankfurt        # closest Render region to Kenya
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: oasis-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_URL
+        value: https://www.oasisstillwaters.co.ke
+      - key: DATABASE_PATH
+        value: /var/data/oasis.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: NETLIFY_PROXY_SECRET
+        sync: false          # paste the same value as Netlify's API_SIGNATURE_TOKEN
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ORDER_NOTIFY_EMAIL
+        sync: false

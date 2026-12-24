@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /checkout.html
+Disallow: /order-confirmation.html
 
 Sitemap: https://www.oasisstillwaters.co.ke/sitemap.xml
+Sitemap: https://www.oasisstillwaters.co.ke/blog/sitemap.xml

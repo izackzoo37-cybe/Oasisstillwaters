@@ -21,6 +21,11 @@
 
   function buildInfoHTML(slide) {
     var d = slide.dataset;
+    // Prefer the shared renderer in main.js (shows live price + stock).
+    var list = (window.OASIS && window.OASIS.products) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].id) === d.id && window.OasisProductInfoHTML) return window.OasisProductInfoHTML(list[i]);
+    }
     var whatsappIntl = (window.OASIS && window.OASIS.business && window.OASIS.business.whatsappIntl) || "";
     return (
       '<span class="tag">' + d.category + "</span>" +

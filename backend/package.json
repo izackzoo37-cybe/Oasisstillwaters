@@ -1,0 +1,37 @@
+{
+  "name": "oasis-still-waters-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ordering + blog CMS backend for Oasis Still Waters Ltd (Netlify frontend proxies /api, /uploads and /blog here).",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node scripts/dev.js",
+    "migrate": "node src/db/migrate.js",
+    "seed": "node src/db/seed.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "test:e2e": "node test/e2e/site.e2e.js",
+    "test:all": "npm test && npm run test:e2e",
+    "backup": "node scripts/backup.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^11.1.0",
+    "sanitize-html": "^2.17.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  }
+}

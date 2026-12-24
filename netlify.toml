@@ -1,5 +1,18 @@
-# Deployment config for Netlify (also works as reference for Vercel/Cloudflare Pages).
-# HTTPS is provided automatically by these platforms — no extra setup needed.
+# Deployment config for Netlify.
+# HTTPS is provided automatically by Netlify — no extra setup needed.
+#
+# The static website is served by Netlify. Online ordering, the admin API
+# and the blog are served by the Node.js backend (backend/ folder), which
+# Netlify reaches through the proxy rules below, so visitors only ever see
+# oasisstillwaters.co.ke.
+#
+# >>> After deploying the backend, replace  oasis-api.onrender.com  below
+# >>> with your backend's address (4 places). See DEPLOYMENT.md.
+#
+# `signed = "API_SIGNATURE_TOKEN"` makes Netlify sign every proxied request
+# with the secret stored in the Netlify environment variable
+# API_SIGNATURE_TOKEN. Set the SAME value as NETLIFY_PROXY_SECRET on the
+# backend so it rejects requests that didn't come through the website.
 
 [build]
   publish = "."
@@ -11,9 +24,73 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Admin dashboard: strict policy, never cached, never indexed.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/checkout.html"
+  [headers.values]
+    Cache-Control = "no-cache"
 
 [[redirects]]
   from = "http://oasisstillwaters.co.ke/*"
   to = "https://oasisstillwaters.co.ke/:splat"
   status = 301
   force = true
+
+# Backend source lives in this repo but must never be served as files.
+[[redirects]]
+  from = "/backend/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/"
+  status = 301
+  force = true
+
+# The old static blog page now lives at /blog.
+[[redirects]]
+  from = "/blog.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+# ---- Proxies to the Node.js backend ----
+[[redirects]]
+  from = "/api/*"
+  to = "https://oasis-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+  signed = "API_SIGNATURE_TOKEN"
+
+[[redirects]]
+  from = "/uploads/*"
+  to = "https://oasis-api.onrender.com/uploads/:splat"
+  status = 200
+  force = true
+  signed = "API_SIGNATURE_TOKEN"
+
+[[redirects]]
+  from = "/blog"
+  to = "https://oasis-api.onrender.com/blog"
+  status = 200
+  force = true
+  signed = "API_SIGNATURE_TOKEN"
+
+[[redirects]]
+  from = "/blog/*"
+  to = "https://oasis-api.onrender.com/blog/:splat"
+  status = 200
+  force = true
+  signed = "API_SIGNATURE_TOKEN"

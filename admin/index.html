@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard | Oasis Admin</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="stylesheet" href="/admin/vendor/quill/quill.snow.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <a class="side-brand" href="#/dashboard">
+      <img src="/images/logo.png" alt="">
+      <span><strong>Oasis</strong><small>Admin</small></span>
+    </a>
+    <nav class="side-nav" aria-label="Admin">
+      <a href="#/dashboard" data-nav="dashboard" data-role="admin">Dashboard</a>
+      <a href="#/orders" data-nav="orders" data-role="admin">Orders <span class="nav-count" id="pending-count" hidden></span></a>
+      <a href="#/products" data-nav="products" data-role="admin">Products</a>
+      <p class="side-label">Blog</p>
+      <a href="#/blog" data-nav="blog">All Articles</a>
+      <a href="#/blog/new" data-nav="blog-new">Create Article</a>
+      <a href="#/blog/categories" data-nav="blog-categories">Categories</a>
+      <a href="#/blog/deleted" data-nav="blog-deleted">Deleted Articles</a>
+      <p class="side-label">Account</p>
+      <a href="#/settings" data-nav="settings">Settings</a>
+      <button type="button" class="side-logout" id="logout">Log out</button>
+    </nav>
+    <div class="side-user" id="side-user"></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="side" aria-expanded="false">☰</button>
+      <h1 id="page-title">Dashboard</h1>
+      <a class="b b--ghost b--sm" href="/" target="_blank" rel="noopener">View website ↗</a>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+<div class="boot" id="boot"><div class="spin"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/admin/vendor/quill/quill.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

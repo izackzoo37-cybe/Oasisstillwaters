@@ -1,41 +1,64 @@
 # Oasis Still Waters Ltd — Website
 
-A fast, mobile-first static website for Oasis Still Waters Ltd. Plain HTML, CSS and JavaScript — no backend, no build step, no database.
+A fast, mobile-first website for Oasis Still Waters Ltd. The pages are plain
+HTML, CSS and JavaScript hosted on **Netlify** (no build step). Since the
+December 2026 upgrade, a small **Node.js backend** (in `backend/`) adds:
+
+- **Online ordering**: cart with prices, checkout (delivery or branch
+  collection), order reference and confirmation, order tracking. There is
+  no online payment: staff confirm availability, delivery and payment by phone.
+- **Admin dashboard** at `/admin/`: orders (search, filter, status, notes,
+  print), products (prices, availability, photos), settings, staff accounts.
+- **Blog CMS**: write, preview, schedule, publish, unpublish, delete and
+  restore articles with a rich-text editor; public blog at `/blog`.
+
+| Read this | For |
+|---|---|
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Putting the backend online and connecting it to Netlify |
+| [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md) | Day-to-day use of the dashboard (for staff) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How it fits together, API, database, security, tests |
 
 ## Folder structure
 
 ```
-oasis-website/
-├── index.html            Home
-├── products.html          Products (full catalogue, grouped by category)
-├── about.html              About Us (vision, mission, values, video hero)
-├── business.html           Business & Events (photo hero)
-├── blog.html                Blog (Rusinga Cycling Competition + carousel)
-├── locations.html           Locations & Coverage (branches + map)
-├── contact.html             Contact & Order (enquiry form)
-├── robots.txt
-├── sitemap.xml
-├── netlify.toml             Deployment config (HTTPS, headers, redirects)
-├── css/
-│   └── style.css           All styling (brand colours, layout, components)
+Oasisstillwaters/
+├── index.html               Home
+├── products.html             Products (catalogue with live prices)
+├── about.html                About Us
+├── business.html             Business & Events
+├── blog.html                 Layout template for the server-rendered /blog pages
+├── locations.html            Locations & Coverage
+├── contact.html              Contact & Order (WhatsApp enquiry form)
+├── checkout.html             Checkout (online ordering)              ← new
+├── order-confirmation.html   Order received + reference              ← new
+├── track-order.html          Order status lookup                      ← new
+├── 404.html                  Not-found page                           ← new
+├── admin/                    Admin dashboard (sign-in, orders, products, blog) ← new
+├── backend/                  Node.js API + database + blog renderer   ← new
+├── docs/                     Admin guide + technical documentation    ← new
+├── netlify.toml              Netlify config: headers + proxy to the backend
+├── render.yaml               Backend setup on Render (optional)
+├── robots.txt / sitemap.xml
+├── css/style.css             All website styling
 ├── js/
-│   ├── config.js           ← EDIT THIS to update contact info, products, branches
-│   ├── main.js              Site behaviour (nav, forms, product rendering, etc.)
-│   ├── cart.js               "Add to Cart" drawer + WhatsApp checkout
+│   ├── config.js             ← EDIT THIS for contact info, branches, social links
+│   ├── api.js                Loads live products/prices from the backend   ← new
+│   ├── cart.js               Cart drawer (prices, quantities, subtotal)
+│   ├── checkout.js           Checkout, confirmation and tracking pages     ← new
+│   ├── blog.js               "Copy link" button on blog pages               ← new
+│   ├── main.js               Site behaviour (nav, product rendering, forms)
 │   ├── branch-picker.js      Branch-choice modal for WhatsApp/Call buttons
-│   ├── carousel.js            Reusable photo carousel (used on the Blog page)
-│   └── email.js                EmailJS order-notification integration
-├── videos/                  About page hero video (mp4 + webm) + poster
+│   ├── coverflow.js          Products page carousel
+│   ├── carousel.js           Photo carousel component
+│   ├── email.js              Optional EmailJS for the Contact form
+│   └── snow.js               Seasonal falling snow
+├── videos/
 └── images/
-    ├── logo.png              Circular Oasis logo (transparent background)
-    ├── favicon-*.png          Favicons
-    ├── og-image.jpg            Social share image
-    ├── hero-photo-*.jpg         Home hero photo (desktop/mobile)
-    ├── business-hero-*.jpg      Business & Events hero photo (desktop/mobile)
-    ├── about-hero-poster.jpg    Poster frame for the About page video
-    ├── blog/                    Rusinga Cycling Competition carousel photos
-    └── products/                Product illustrations (SVG placeholders — see below)
 ```
+
+**Products and prices now live in the database** (edit them in Admin →
+Products). The `products` list in `js/config.js` is only used to fill the
+database the first time, and as a fallback if the backend can't be reached.
 
 ## Home hero background
 
@@ -97,40 +120,18 @@ no JavaScript involved, so it can't fail silently.
 new video's first frame. Keep clips short (10–15s) and without dialogue —
 audio is stripped anyway, since the video is always muted.
 
-## Blog page + photo carousel
+## Blog
 
-A new **Blog** page (`blog.html`) covers news and community events. It
-currently holds two posts, newest/most-relevant first: a short **"Our
-Story"** company update, followed by a full write-up of Oasis's partnership
-at the Rusinga Cycling Competition on Rusinga Island, including a swipeable
-photo carousel.
+The blog is managed in **Admin → Blog** and served at **/blog** (listing,
+category pages, pagination) and **/blog/&lt;article-url&gt;** (article,
+related articles, share buttons). The backend renders these pages inside the
+site's normal header and footer, which it reads from `blog.html`, so edit the
+header and footer there as on any other page. Search engines and WhatsApp or
+Facebook link previews get full titles, descriptions and images.
 
-**Post structure:** each post is wrapped in `<article class="blog-post">`.
-Stacking another `.blog-post` article directly after one automatically adds
-a divider and spacing between them (see `.blog-post + .blog-post` in
-`css/style.css`) — so adding a new post is just a matter of copying one of
-the existing `<article class="blog-post">…</article>` blocks, placing it
-where you want it in the order (top = first/most prominent), and swapping
-in the eyebrow, heading, meta line and paragraphs. A photo carousel and
-highlights grid are optional per-post — "Our Story" doesn't use either.
-
-**The carousel** (`js/carousel.js`) is a small, reusable, dependency-free
-component — works with arrow buttons, dot navigation, left/right arrow
-keys, and drag/swipe on both mouse and touch. It auto-advances gently every
-5 seconds, pausing whenever the visitor hovers or focuses it, and skips
-auto-advance entirely for visitors with "reduce motion" enabled (manual
-navigation still works either way).
-
-To use it elsewhere, wrap any set of images in the same markup structure —
-copy the `.carousel` block from `blog.html`, using one `.carousel-slide`
-per image inside `.carousel-track`. Dots and the counter are generated
-automatically from however many slides are present.
-
-**If the blog grows a lot:** stacking many long posts on one HTML page
-will eventually get unwieldy. At that point it's worth splitting posts into
-separate pages (duplicating `blog.html` per post, the way other pages on
-this site work) or moving to a static-site generator — but for a handful of
-posts, one page is the simplest approach and needs no extra tooling.
+The four articles that used to be hard-coded in `blog.html` (Our Story,
+IDPD 2026, Rusinga Cycling Competition, public gathering) were moved into
+the database unchanged. The old `/blog.html` address redirects to `/blog`.
 
 ## Branch picker (WhatsApp + Call)
 
@@ -235,49 +236,36 @@ business's order volume; paid tiers are available if you outgrow it.
 
 There are four branches, each with its own WhatsApp number, defined in
 `js/config.js` → `branches`: **Kadongo** (main depot), **Migori**,
-**Oyugis**, and **Mbita**. Both order flows — the Contact page form and the
-cart checkout drawer — ask the customer to pick a branch, and the order
-(WhatsApp message + email, once set up) is sent straight to that branch's
-own number, not a single shared line.
+**Oyugis**, and **Mbita**. The Contact page form sends its WhatsApp message
+to the chosen branch's own number. At online checkout the customer picks a
+branch (required for collection, optional for delivery); it is saved on the
+order in the dashboard, and the confirmation page's WhatsApp button goes to
+that branch. The backend reads the same `branches` list to validate orders.
 
 To add, remove, or edit a branch (name, address, hours, phone, map), edit
 the `branches` array in `js/config.js` — every page that lists branches or
 lets someone choose one reads from that same array, so there's nothing
 else to update.
 
-## Order cart ("Add to Cart")
+## Order cart and checkout
 
-Every product — in the homepage grid and in the Products page catalogue —
-now has an **Add to Cart** button alongside the existing "Order Now" and
-"WhatsApp" buttons. A cart icon appears in the navigation on every page,
-with a badge showing how many items are in it.
-
-**How it works:**
-- `js/cart.js` is a small, dependency-free engine. It listens for clicks on
-  any element with `data-add-to-cart="<product-id>"` anywhere on the site —
-  no direct coupling to the scripts that render those buttons.
-- The cart is stored in the browser's `localStorage`, so it survives
-  navigating between pages (add a product on Home, keep browsing, it's
-  still there when you open the cart on the Products page).
-- Clicking the cart icon opens a slide-out drawer listing every item, with
-  +/− quantity steppers and a remove button per line, plus fields to choose
-  a **branch**, name and phone number before checkout.
-- **Checkout is WhatsApp, like everything else on this site** — "Send Order
-  via WhatsApp" compiles every item, quantity, and the customer's details
-  into one message and opens a chat with the *selected branch's* number
-  (see "Branches & order routing" above), consistent with the single-product
-  order flow and the Contact page form. There's no payment step or backend
-  involved. If email notifications are set up, the same order is also
-  emailed to your team.
-- The drawer opens automatically the first time something is added (so the
-  action has visible feedback), but stays out of the way on later adds so
-  people can add several products in a row without interruption — the
-  badge count updates each time regardless.
-
-**To add this to a new page or product list:** just render a button with
-`data-add-to-cart="<id>"` where `<id>` matches a product's `id` field in
-`js/config.js` — the cart icon, drawer, and checkout link are already
-present on every page via `js/cart.js` and need no further wiring.
+- Any element with `data-add-to-cart="<product-id>"` adds that product to
+  the cart (`js/cart.js`). The cart is stored in the visitor's browser.
+- The cart drawer shows unit prices, line totals and the subtotal, with
+  +/− quantity, remove, "Continue shopping" and **Proceed to Checkout**.
+- `checkout.html` collects name, phone, optional email, delivery or branch
+  collection, area, address or directions, branch and notes, shows the
+  order summary, and submits to the backend. The backend recalculates every
+  price and total from the database and never trusts numbers from the browser.
+- After submitting, the customer sees `order-confirmation.html` with their
+  order reference (e.g. `OSW-261223-AB3CD`) and a WhatsApp button for
+  questions. They can check progress on `track-order.html` with the
+  reference and their phone number.
+- Products without a price show **"Price on request"**. They can still be
+  ordered, and the total is marked "to be confirmed".
+- The WhatsApp route is kept: "Prefer WhatsApp? Send this order there" on
+  the checkout page, the WhatsApp buttons on every product, and the Contact
+  page form all work as before.
 
 ## Product catalogue (Products page)
 
@@ -321,7 +309,9 @@ Key things you can edit:
 - `social.facebook`, `social.tiktok`
 - `branches[]` — add/edit depot addresses, hours, and Google Maps links
 - `areasServed[]` — the list of delivery areas shown on the Locations page
-- `products[]` — name, size, description and image for each product
+- `products[]` — only the starting list used to fill the database the first
+  time (and a fallback if the backend is down). Edit products, prices and
+  photos in **Admin → Products** instead.
 - `googleAnalyticsId` — paste a GA4 Measurement ID to enable analytics
 - `googleSiteVerification` — paste your Search Console verification code
 
@@ -338,27 +328,11 @@ ideally square-ish, under 300KB each for speed), then update the `image`
 path for that product in `js/config.js`. Nothing else needs to change — the
 product cards will pick up the new photos automatically.
 
-## Product catalogue (5 categories, 14 products)
+## Product catalogue
 
-All products live in one place — `js/config.js` → `products` — organised
-into 5 categories, in this order:
-
-1. **Packaged (Bales) Drinking Water** — 300ml, 500ml, 1L, 1.5L
-2. **PET Bottle Drinking Water** — 3L, 5L, 10L, 20L
-3. **Refills** — 3L, 5L, 10L, 20L
-4. **Water Dispenser/Pumps** — 1 product
-5. **Bulk Raw Water** — untreated water sold in bulk/by the tanker for
-   non-drinking uses (construction, irrigation, cleaning); its blurb says
-   so explicitly so it's never confused with the purified drinking-water
-   range
-
-Every product list on the site — the homepage grid, the Products page
-product catalogue, the Contact form's product dropdown, and the cart —
-reads from this single array in the order it's written, category by
-category. To add, remove, reorder, or re-categorise a product, edit it
-here; nothing else needs to change. Each product needs a unique `id`
-(used by the cart and the "Order Now" link), a `category` (shown as the
-tag on its card), and an `image` pointing into `images/products/`.
+Products, prices, availability and photos are managed in **Admin → Products**.
+Inactive products disappear from the website; out-of-stock products stay
+visible with "Out of stock" and can't be added to the cart.
 
 ## Adding Google Maps
 
@@ -377,30 +351,18 @@ location:
   in `js/config.js` — then also paste it into the `<meta name="google-site-verification">`
   tag near the top of each HTML file's `<head>`.
 
-## Contact form (no backend)
+## Contact form
 
-The order form on `contact.html` doesn't use a server. On submit, it opens a
-pre-filled WhatsApp chat with the customer's details so your team receives
-the enquiry directly. A hidden honeypot field (`company`) provides basic bot
-protection — real visitors never see or fill it, so if it's filled the
-submission is silently ignored.
+The Contact & Order page form still opens a pre-filled WhatsApp chat with
+the chosen branch (and sends an EmailJS email if configured). For orders
+with prices and tracking, customers use the cart and checkout.
 
-If you'd prefer email-based submissions or a hosted form backend later (e.g.
-Formspree, Netlify Forms), that can be added without changing the page design.
+## Deploying
 
-## Deploying (HTTPS-ready)
-
-This is a static site, so it deploys to any static host with automatic HTTPS:
-
-- **Netlify** — drag the `oasis-website` folder into Netlify's dashboard, or
-  connect a Git repo. `netlify.toml` is already included with security
-  headers and a www/HTTPS redirect.
-- **Vercel** — import the folder as a project; no build command needed.
-- **Cloudflare Pages / GitHub Pages** — also supported; just upload/point at
-  this folder as the site root.
-
-Before going live, update every `https://www.oasisstillwaters.co.ke/...` URL
-in the `<meta>` tags and `sitemap.xml` to your real domain.
+The website deploys to Netlify exactly as before (push to the connected
+repository, or drag-and-drop). The backend is deployed separately once, and
+Netlify forwards `/api`, `/uploads` and `/blog` to it. Step-by-step
+instructions: **[DEPLOYMENT.md](DEPLOYMENT.md)**.
 
 ## Browser support
 
