@@ -28,7 +28,8 @@ Oasisstillwaters/
 ├── products.html             Products (catalogue with live prices)
 ├── about.html                About Us
 ├── business.html             Business & Events
-├── blog.html                 Layout template for the /blog pages (built on each deploy)
+├── blog.html                 Copy of the blog listing (/blog.html redirects to /blog)
+├── blog/                     The blog: listing, articles, categories, sitemap, feed
 ├── locations.html            Locations & Coverage
 ├── contact.html              Contact & Order (WhatsApp enquiry form)
 ├── checkout.html             Checkout (online ordering)              ← new
@@ -126,18 +127,31 @@ audio is stripped anyway, since the video is always muted.
 
 ## Blog
 
-The blog is managed in **Admin → Blog** and served at **/blog** (listing,
-category pages, pagination) and **/blog/&lt;article-url&gt;** (article,
-related articles, share buttons). Each Netlify deploy builds these pages as
-plain files from the backend's articles, inside the site's normal header and
-footer taken from `blog.html` (edit the header and footer there as on any
-other page), so the blog stays online even when the backend is down. The
-backend asks Netlify to rebuild whenever an article changes. Search engines and WhatsApp or
-Facebook link previews get full titles, descriptions and images.
+The blog is plain HTML pages in the `blog/` folder, served by Netlify with no
+server or build step:
 
-The four articles that used to be hard-coded in `blog.html` (Our Story,
-IDPD 2026, Rusinga Cycling Competition, public gathering) were moved into
-the database unchanged. The old `/blog.html` address redirects to `/blog`.
+| Address | File |
+|---|---|
+| `/blog` | `blog/index.html` (all articles, newest first, with category filter) |
+| `/blog/<article>` | `blog/<article>.html` (photo, text, share buttons, related articles) |
+| `/blog/category/<name>` | `blog/category/<name>.html` |
+| `/blog/sitemap.xml`, `/blog/feed.xml` | sitemap for Google, RSS feed |
+
+Each article page carries its own SEO title, description, canonical address,
+Open Graph tags (for WhatsApp and Facebook previews) and Article structured
+data. The homepage **Latest news** section repeats the three newest article
+cards. The old `/blog.html` address redirects to `/blog` (`blog.html` is a
+copy of the listing).
+
+Articles (newest first): Dr. Raymond Omollo appreciation (27 Dec 2026),
+IDPD 2026 (3 Dec), Rusinga Cycling Competition (20 Aug), public gathering
+(19 Aug), Our Story. Article photos live in `images/blog/`.
+
+**Adding an article by hand:** copy an article file in `blog/`, rename it to
+the new address (lowercase words joined by hyphens), and change its title,
+date, photo, text and the SEO tags in its `<head>`. Then add its card to
+`blog/index.html`, `blog.html`, its category page, the homepage Latest news
+section (keep three), `blog/sitemap.xml` and `blog/feed.xml`.
 
 ## Branch picker (WhatsApp + Call)
 
