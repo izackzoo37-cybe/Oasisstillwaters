@@ -54,8 +54,7 @@ Oasisstillwaters/
 │   ├── branch-picker.js      Branch-choice modal for WhatsApp/Call buttons
 │   ├── coverflow.js          Products page carousel
 │   ├── carousel.js           Photo carousel component
-│   ├── email.js              Optional EmailJS for the Contact form
-│   └── snow.js               Seasonal falling snow
+│   └── email.js              Optional EmailJS for the Contact form
 ├── videos/
 └── images/                   (product photos are served as optimised .webp; the
                                original .png files are kept as masters)
@@ -390,4 +389,4 @@ Modern evergreen browsers (Chrome, Safari, Edge, Firefox) on both desktop and
 mobile. Built mobile-first with a responsive hamburger menu, a floating
 WhatsApp button, and a sticky call/WhatsApp bar on small screens.
 
-- Christmas snow: `js/snow.js` adds falling crystal snowflakes, snow dots and soft bokeh on every page. Remove its `<script>` line (or set `window.OASIS_SNOW = false`) to switch it off after the season.
+- Christmas snow: switched off. `js/snow.js` is kept for next season; to bring it back, add `<script src="js/snow.js" defer></script>` before `</body>` on each page, and the `.snow-canvas` style (fixed, full screen, `pointer-events: none`, `z-index: 40`) to `css/style.css`.
